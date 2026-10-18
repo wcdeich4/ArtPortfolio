@@ -1,0 +1,707 @@
+<html>
+<head>
+   <title>Ballistics on Non-Level Ground</title>
+</head>
+<body>
+<table BORDER=0 CELLSPACING=0 CELLPADDING=0 >
+
+<tr>
+<td><ecm_dcontent class="dirtable"></ecm_dcontent>
+<A HREF="http://www.hsu.edu/default.aspx?id=3559" TARGET=_window>origional web location</A>
+<center>
+<h2 class="Section1">
+<a href="http://www.hsu.edu/default.aspx?id=3456"><img SRC="BlastEQ/AFtopper.gif" ALT="AF topper" BORDER=0 ></a></h2></center>
+
+<center>
+<h2 class="Section1">
+Ballistics on Non-Level Ground</h2></center>
+
+<center><a href="http://www.hsu.edu/faculty/lloydm/index.html" TARGET=_window>Michael
+Lloyd</a>, PhD., Associate Professor of Mathematics
+<br>&nbsp;<a href="../index.htm" TARGET=_window>William
+Deich</a>, Undergraduate Student, University of Florida</center>
+
+<div class="Section1"></div>
+<h3 class="Section1">Abstract</h3>
+
+<div class="Section1">Imagine a projectile launched from some height and
+hitting the ground at possibly some other elevation. Assuming there are
+no obstructions, no air resistance, and that the acceleration of gravity
+is constant, the set of possible trajectories will be family of parabolas.
+Here is a picture of possible trajectories where the initial height is
+5 and the ground is at elevation 0. These are similar to the trajectories
+seen when an exploding fireworks display sends cinders in all directions.</div>
+
+
+<p class="Section1"><img SRC="BlastEQ/image001.jpg" HSPACE=12 height=149 width=201 align=LEFT>
+
+<p class="Section1">Two main problems are addressed in this paper. The
+first is to find the initial angle that will maximize the range, that is,
+the horizontal distance. This problem was brought to my attention by an
+undergraduate from Florida named <a href="../BillyTV3.jpg">William
+Deich</a>. His physics professor told the class that the angle for maximizing
+the range is not 45&deg; when the initial height is not zero. He
+went home to prove his professor wrong and found the mathematics to be
+complicated. The second problem is to determine the distribution of the
+particles hitting the ground.
+<h3 class="Section1">
+Maximizing the Range</h3>
+
+<div class="Section1">Assume that the initial y coordinate is h and final
+y coordinate is 0. Then the position of the projectile at time t is 
+ (x,y)  is given by</div>
+
+<center>
+<p><img SRC="BlastEQ/image003.gif" BORDER=0 height=41 width=280></center>
+
+
+<p class="Section1">where g is the acceleration of gravity and 
+<img  SRC="BlastEQ/Theata.gif" width=8 height=11 border=0> is the
+initial angle.
+<br>&nbsp;
+<div class="Section1"></div>&nbsp;
+
+
+<p class="Section1">Solve for t when <nobr>y = 0</nobr> to get
+<center>
+<p><img SRC="BlastEQ/image005.gif" BORDER=0 height=51 width=192></center>
+
+
+<p class="Section1">We want the larger of the times, so drop the negative
+root. Substitute this into x to get the range as a function of 
+<img  SRC="BlastEQ/Theata.gif" width=8 height=11 border=0> and h.
+<center>
+<p><img SRC="BlastEQ/image061.gif" BORDER=0 height=51 width=288></center>
+
+
+<p class="Section1">Make the substitution&nbsp;<img SRC="BlastEQ/image007.gif" BORDER=0 height=41 width=57>
+and simplify to get
+<center>
+<p><img SRC="BlastEQ/image008.gif" BORDER=0 height=47 width=235></center>
+
+
+<p class="Section1">Making this substitution simplifies the algebra involved
+the following analysis. If&nbsp; <nobr>h = 0</nobr> ,
+then&nbsp;<nobr><i>e</i> = 0</nobr>, so this
+formula simplifies to&nbsp;<img SRC="BlastEQ/image011.gif" BORDER=0 height=47 width=88>
+which is maximized when&nbsp;<img SRC="BlastEQ/image012.gif" BORDER=0 height=19 width=53>.
+In general, you can see that if there is a 
+<img  SRC="BlastEQ/Theata.gif" width=8 height=11 border=0> that maximizes x that it will
+depend only on e. Note that e is dimensionless and is the ratio of the
+initial potential energy to the initial kinetic energy of the projectile.
+( m  is the mass of the
+projectile.)
+<center>
+<p><img SRC="BlastEQ/image014.gif" BORDER=0 height=52 width=80></center>
+
+
+<p class="Section1">Like all good students, when we write down a function,
+we should be aware of its domain. So what is the domain of x as a function
+of <img  SRC="BlastEQ/Theata.gif" width=8 height=11 border=0> and e? Without loss of generality, we can assume that 
+<img  SRC="BlastEQ/Theata.gif" width=8 height=11 border=0> is between
+-90&deg; and 90&deg;, and that e can be arbitrarily large.
+If <img SRC="BlastEQ/image015.gif" BORDER=0 height=19 width=37>, then the projectile
+is shooting out of a hole up onto a plateau. In order to escape, the initial
+kinetic energy cannot be less than the initial potential energy. That is,
+<img SRC="BlastEQ/image016.gif" BORDER=0 height=41 width=111>.
+It follows that&nbsp;<img SRC="BlastEQ/image017.gif" BORDER=0 height=19 width=44>.
+This lower bound on e can be improved: If&nbsp;<img SRC="BlastEQ/image018.gif" BORDER=0 height=19 width=89>,
+then we are shooting down, so h must be non-negative, and hence&nbsp;
+<img SRC="BlastEQ/image019.gif" BORDER=0 height=19 width=36>.
+If&nbsp;<img SRC="BlastEQ/image020.gif" BORDER=0 height=19 width=77>, then the
+interested reader can show using Calculus that the maximum y is&nbsp;
+<img SRC="BlastEQ/image021.gif" BORDER=0 height=47 width=113>.
+Since this cannot be negative, it follows that&nbsp;<img SRC="BlastEQ/image022.gif" BORDER=0 height=21 width=77>.
+The domain of x is a strip in the&nbsp;<img SRC="BlastEQ/image023.gif" BORDER=0 height=21 width=25>-plane
+as shown in the figure:
+<center>
+<p><img SRC="BlastEQ/image024.jpg" BORDER=0 height=198 width=266></center>
+
+
+<p class="Section1">The boundary in 4<sup>th</sup> quadrant is&nbsp;
+<img SRC="BlastEQ/image025.gif" BORDER=0 height=21 width=79>
+or equivalently,&nbsp;<img SRC="BlastEQ/image026.gif" BORDER=0 height=24 width=96>.
+<br>&nbsp;
+<div class="Section1"></div>&nbsp;
+
+
+<p class="Section1">The first graph below is x as a function of&nbsp;
+<img SRC="BlastEQ/image027.gif" BORDER=0 height=21 width=37>.
+The flat part of the graph in the foreground is where x is undefined. The
+second graph is a graph of x versus 
+<img  SRC="BlastEQ/Theata.gif" width=8 height=11 border=0> for values of e ranging from -.8
+to 1.2.
+<br>&nbsp;
+<div class="Section1"></div>&nbsp;
+
+<div class="Section1">&nbsp;
+<center><table BORDER=0 CELLSPACING=0 CELLPADDING=0 >
+<caption>
+<center><tbody>
+<br></tbody></center>
+</caption>
+
+<tr>
+<td VALIGN=TOP>
+<center><img SRC="BlastEQ/image028.jpg" BORDER=0 height=184 width=248></center>
+</td>
+
+<td>
+<center><img SRC="BlastEQ/image029.jpg" BORDER=0 height=145 width=196></center>
+</td>
+</tr>
+</table></center>
+</div>
+
+
+<p class="Section1">For each&nbsp;<img SRC="BlastEQ/image030.gif" BORDER=0 height=19 width=37>,&nbsp;
+<img SRC="BlastEQ/image031.gif" BORDER=0 height=19 width=45>
+is a continuous function that is positive on&nbsp;<img SRC="BlastEQ/image032.gif" BORDER=0 height=41 width=60>and
+zero at&nbsp;<img SRC="BlastEQ/image033.gif" BORDER=0 height=41 width=29>. 
+If&nbsp;<nobr><i>e</i> = 0 </nobr>,
+then&nbsp;<img SRC="BlastEQ/image031.gif" BORDER=0 height=19 width=45> is a continuous
+function that is positive on&nbsp;<img SRC="BlastEQ/image035.gif" BORDER=0 height=41 width=43>and
+zero at the endpoints. For each&nbsp;<img SRC="BlastEQ/image036.gif" BORDER=0 height=21 width=73>,&nbsp;
+<img SRC="BlastEQ/image031.gif" BORDER=0 height=19 width=45>
+is a continuous function that is positive on&nbsp;<img SRC="BlastEQ/image037.gif" BORDER=0 height=41 width=99>and
+zero at&nbsp;<img SRC="BlastEQ/image038.gif" BORDER=0 height=41 width=17>. At the
+left endpoint,&nbsp;<img SRC="BlastEQ/image039.gif" BORDER=0 height=24 width=69>,&nbsp; x 
+has the positive value&nbsp;<img SRC="BlastEQ/image041.gif" BORDER=0 height=24 width=76>,
+but less than the max. Note that in the above plots, there is a gap at
+the left side of the x versus <img  SRC="BlastEQ/Theata.gif" width=8 height=11 border=0> curve when&nbsp;
+<img SRC="BlastEQ/image042.gif" BORDER=0 height=19 width=36>.
+Hence, for every value of&nbsp;<img SRC="BlastEQ/image043.gif" BORDER=0 height=19 width=44>,
+there is a <img  SRC="BlastEQ/Theata.gif" width=8 height=11 border=0> that maximizes x. 
+The above plots indicate that this maximum
+is unique.
+<br>&nbsp;
+<div class="Section1"></div>&nbsp;
+
+
+<p class="Section1">Now to find the critical point. Differentiate x to
+get
+<center>
+<p><img SRC="BlastEQ/image044.gif" BORDER=0 height=53 width=325></center>
+
+
+<p class="Section1">Set this derivative to zero and simplify:
+<center>
+<p><img SRC="BlastEQ/image045.gif" BORDER=0 height=28 width=313></center>
+
+
+<p class="Section1">Square both sides to eliminate the radical, and write
+in terms of&nbsp;<img SRC="BlastEQ/image046.gif" BORDER=0 height=19 width=37> to
+get
+<center>
+<p><img SRC="BlastEQ/image047.gif" BORDER=0 height=28 width=375></center>
+
+
+<p class="Section1">Expand this out and simplify to get
+<center>
+<p><img SRC="BlastEQ/image048.gif" BORDER=0 height=41 width=95> or&nbsp;
+<img SRC="BlastEQ/image049.gif" BORDER=0 height=47 width=109></center>
+
+
+<p class="Section1">Since&nbsp;<img SRC="BlastEQ/image050.gif" BORDER=0 height=41 width=85>,
+we discard the negative root and find the critical point is&nbsp;
+<img SRC="BlastEQ/image051.gif" BORDER=0 height=47 width=117>.
+If&nbsp;<img SRC="BlastEQ/image052.gif" BORDER=0 height=24 width=19>is in the domain
+of x, then being the only critical point, it must be the 
+<img  SRC="BlastEQ/Theata.gif" width=8 height=11 border=0> 
+which maximizes
+x. If&nbsp;<nobr><i>e</i> = 0</nobr>, then&nbsp;
+<img SRC="BlastEQ/image053.gif" BORDER=0 height=44 width=96>,
+which agrees with the well-known result that 45&deg; maximizes the
+range if&nbsp; <nobr>h = 0</nobr> . If&nbsp;
+<img SRC="BlastEQ/image019.gif" BORDER=0 height=19 width=36>,
+then the&nbsp;<img SRC="BlastEQ/image054.gif" BORDER=0 height=45 width=77> and
+hence is in the domain. If&nbsp;<img SRC="BlastEQ/image055.gif" BORDER=0 height=19 width=71>,
+then we leave as an exercise for the reader to show that&nbsp;<img SRC="BlastEQ/image052.gif" BORDER=0 height=24 width=19>
+is in the domain of x, that is,&nbsp;<img SRC="BlastEQ/image056.gif" BORDER=0 height=41 width=131>.&nbsp;
+The maximum value of x (the value of x at&nbsp;<img SRC="BlastEQ/image052.gif" BORDER=0 height=24 width=19>)
+is<img SRC="BlastEQ/image057.gif" BORDER=0 height=24 width=44>.
+<br>&nbsp;
+<div class="Section1"></div>&nbsp;
+
+
+<p class="Section1">The upper red curve below is a graph of&nbsp;<img SRC="BlastEQ/image052.gif" BORDER=0 height=24 width=19>.
+<center>
+<p><img SRC="BlastEQ/image058.jpg" BORDER=0 height=196 width=264></center>
+
+
+<p class="Section1">Notice that&nbsp;<img SRC="BlastEQ/image059.gif" BORDER=0 height=19 width=44>
+means the projectile must be thrown pointing straight up (<img SRC="BlastEQ/image060.gif" BORDER=0 height=24 width=59>)
+to escape the hole. Of course,&nbsp;<img SRC="BlastEQ/image052.gif" BORDER=0 height=24 width=19>
+crosses the vertical axis at 45&deg;.
+As&nbsp;<img SRC="BlastEQ/image062.gif" BORDER=0 height=15 width=47>,&nbsp;
+<img SRC="BlastEQ/image052.gif" BORDER=0 height=24 width=19>
+approaches zero. In fact,&nbsp;<img SRC="BlastEQ/image052.gif" BORDER=0 height=24 width=19>
+is asymptotic to&nbsp;<img SRC="BlastEQ/image063.gif" BORDER=0 height=44 width=76>
+as&nbsp;<img SRC="BlastEQ/image062.gif" BORDER=0 height=15 width=47>. This second
+function is the lower function drawn in blue in the above graph. Since
+this function converges to zero slowly, William was almost right when he
+challenged his physics professor: The angle which maximizes the range will
+usually be a little less than 45&deg;.
+
+<p class="Section1">&nbsp;To prove that&nbsp;<img SRC="BlastEQ/image064.gif" BORDER=0 height=44 width=83>,
+use L’Hopital’s rule to show&nbsp;<img SRC="BlastEQ/image065.gif" BORDER=0 height=45 width=109>.
+Then use L’Hopital’s rule again
+to show that&nbsp;<img SRC="BlastEQ/image066.gif" BORDER=0 height=51 width=184>.
+The first computation is simplified if the substitution&nbsp;<img SRC="BlastEQ/image067.gif" BORDER=0 height=41 width=63>
+is made.
+<h3 class="Section1">
+Maximizing the Arc Length</h3>
+
+<div class="Section1">Besides maximizing the range, what other problems
+can be posed? Clearly, the time aloft is maximized when&nbsp;<img SRC="BlastEQ/image068.gif" BORDER=0 height=41 width=44>.
+We will now attempt to maximize the arc length of the trajectory. The time
+aloft we found earlier written in terms of e is&nbsp;<img SRC="BlastEQ/image069.gif" BORDER=0 height=44 width=180>.
+The arc length of the projectile path <img SRC="BlastEQ/image070.gif" BORDER=0 height=55 width=149> simplifies
+to</div>
+
+
+<p class="Section1"><img SRC="BlastEQ/image071.gif" BORDER=0 height=55 width=653>Make
+the change of variable&nbsp;<img SRC="BlastEQ/image072.gif" BORDER=0 height=41 width=47>
+to get&nbsp;<img SRC="BlastEQ/image073.gif" BORDER=0 height=47 width=265>. As in
+the solution for maximizing the range, this shows that if there is a  
+<img SRC="BlastEQ/Theata.gif" BORDER=0 height=11 width=8> 
+that maximizes s, that it only depends only on e. To simplify the notation,
+well drop the&nbsp;<img SRC="BlastEQ/image074.gif" BORDER=0 height=47 width=23>
+in front. Here is a graph of s versus <img  SRC="BlastEQ/Theata.gif" width=8 height=11 border=0> and e, and s versus 
+<img  SRC="BlastEQ/Theata.gif" width=8 height=11 border=0> for e ranging
+from -1 to 1.5.
+<div class="Section1">&nbsp;
+<center><table BORDER=0 CELLSPACING=0 CELLPADDING=0 >
+<caption>
+<center><tbody>
+<br></tbody></center>
+</caption>
+
+<tr>
+<td VALIGN=TOP>
+<center><img SRC="BlastEQ/image075.jpg" HSPACE=12 height=174 width=234 align=LEFT></center>
+</td>
+
+<td>
+<center><img SRC="BlastEQ/image076.jpg" BORDER=0 height=142 width=192></center>
+</td>
+</tr>
+</table></center>
+</div>
+
+<div class="Section1">Note that these graphs are similar to the graphs
+of the range. The steep parts of the curves in the lower right corner of
+the second graph are really gaps. That is, when&nbsp;<img SRC="BlastEQ/image042.gif" BORDER=0 height=19 width=36>,
+the minimal angle <img  SRC="BlastEQ/Theata.gif" width=8 height=11 border=0> which will allow the projectile 
+to escape the hole,&nbsp;<img SRC="BlastEQ/image026.gif" BORDER=0 height=24 width=96>,
+gives a positive arc length.</div>
+
+<br>&nbsp;
+<div class="Section1"></div>&nbsp;
+
+
+<p class="Section1">A hard Calculus II integration yields
+<center>
+<p><img SRC="BlastEQ/image077.gif" BORDER=0 height=48 width=263></center>
+
+
+<p class="Section1">where&nbsp;<img SRC="BlastEQ/image078.gif" BORDER=0 height=27 width=103>
+and&nbsp;<img SRC="BlastEQ/image079.gif" BORDER=0 height=24 width=69>. The derivative
+of s with respect to <img  SRC="BlastEQ/Theata.gif" width=8 height=11 border=0> is
+<center>
+<p><img SRC="BlastEQ/image080.gif" BORDER=0 height=51 width=539></center>
+
+
+<p class="Section1">If&nbsp;<nobr><i>e</i> = 0</nobr>,
+then s and&nbsp;<img SRC="BlastEQ/image081.gif" BORDER=0 height=23 width=44> simplify
+to
+<center>
+<p><img SRC="BlastEQ/image082.gif" BORDER=0 height=24 width=225> and
+<img SRC="BlastEQ/image083.gif" BORDER=0 height=41 width=275>,</center>
+
+
+<p class="Section1">respectively. Setting the derivative to zero gives 
+<img SRC="BlastEQ/image084.gif" BORDER=0 height=23 width=171>.
+It does not seem to be possible to solve&nbsp;<img SRC="BlastEQ/image085.gif" BORDER=0 height=23 width=69>
+analytically even for the special case when&nbsp;<nobr><i>e</i> = 0</nobr>,
+so we will have to use numerical methods.
+<br>&nbsp;
+<div class="Section1"></div>&nbsp;
+
+
+<p class="Section1">Let&nbsp;<img SRC="BlastEQ/image086.gif" BORDER=0 height=24 width=17>
+be the <img  SRC="BlastEQ/Theata.gif" width=8 height=11 border=0> which maximizes s. The graph of&nbsp;
+<img SRC="BlastEQ/image086.gif" BORDER=0 height=24 width=17>
+versus e is
+<center>
+<p><img SRC="BlastEQ/image087.jpg" BORDER=0 height=190 width=256></center>
+
+<div class="Section1"></div>
+<br>
+
+<p class="Section1">The&nbsp;<img SRC="BlastEQ/image086.gif" BORDER=0 height=24 width=17>
+values used to create this graph were obtained by solving&nbsp;<img SRC="BlastEQ/image085.gif" BORDER=0 height=23 width=69>
+numerically using <a href="http://www.maplesoft.com/" TARGET=_window>Maple</a>. Here is
+a table of a few values of&nbsp;<img SRC="BlastEQ/image086.gif" BORDER=0 height=24 width=17>
+and e.
+<br>&nbsp;
+<div class="Section1"></div>&nbsp;
+
+<div class="Section1">&nbsp;
+<center><table BORDER CELLSPACING=0 CELLPADDING=0 >
+<caption>
+<center><tbody>
+<br></tbody></center>
+</caption>
+
+<tr>
+<td>
+<center><img SRC="BlastEQ/image088.gif" BORDER=0 height=15 width=12></center>
+</td>
+
+<td>
+<center>-.999</center>
+</td>
+
+<td>
+<center>-.95</center>
+</td>
+
+<td WIDTH="49">
+<center>0</center>
+</td>
+
+<td WIDTH="20">
+<center>100</center>
+</td>
+
+<td>
+<center><img SRC="BlastEQ/image089.gif" BORDER=0 height=21 width=25></center>
+</td>
+
+<td>
+<center><img SRC="BlastEQ/image090.gif" BORDER=0 height=21 width=25></center>
+</td>
+</tr>
+
+<tr>
+<td>
+<center><img SRC="BlastEQ/image086.gif" BORDER=0 height=24 width=17></center>
+</td>
+
+<td>
+<center><img SRC="BlastEQ/image091.gif" BORDER=0 height=19 width=40></center>
+</td>
+
+<td>
+<center><img SRC="BlastEQ/image092.gif" BORDER=0 height=19 width=39></center>
+</td>
+
+<td WIDTH="49">
+<center><img SRC="BlastEQ/image093.gif" BORDER=0 height=19 width=39></center>
+</td>
+
+<td WIDTH="20">
+<center><img SRC="BlastEQ/image094.gif" BORDER=0 height=19 width=39></center>
+</td>
+
+<td>
+<center><img SRC="BlastEQ/image095.gif" BORDER=0 height=19 width=37></center>
+</td>
+
+<td>
+<center><img SRC="BlastEQ/image096.gif" BORDER=0 height=19 width=31></center>
+</td>
+</tr>
+</table></center>
+</div>
+
+<div class="Section1"></div>
+
+
+<p class="Section1">As&nbsp;<img SRC="BlastEQ/image097.gif" BORDER=0 height=19 width=51>,&nbsp;
+<img SRC="BlastEQ/image086.gif" BORDER=0 height=24 width=17>
+appears to approach 90&deg;.&nbsp;<img SRC="BlastEQ/image086.gif" BORDER=0 height=24 width=17>
+appears to approach 0 very slowly as&nbsp;<img SRC="BlastEQ/image062.gif" BORDER=0 height=15 width=47>.
+<h3 class="Section1">
+Distribution of Range</h3>
+
+<div class="Section1">Assuming the possible values of <img  SRC="BlastEQ/Theata.gif" width=8 height=11 border=0> 
+are uniformly distributed,
+what is the distribution of the range of x? We will first find the cumulative
+distribution function for x.</div>
+
+<h3 class="Section1">
+Range when shooting from a hill</h3>
+
+<div class="Section1">Let Fpos be the cumulative distribution function
+for when&nbsp;<img SRC="BlastEQ/image030.gif" BORDER=0 height=19 width=37>. The
+possible angles <img  SRC="BlastEQ/Theata.gif" width=8 height=11 border=0> range from&nbsp;
+<img SRC="BlastEQ/image098.gif" BORDER=0 height=41 width=29>
+to&nbsp;<img SRC="BlastEQ/image038.gif" BORDER=0 height=41 width=17>, an interval
+of length p. Let&nbsp;<img SRC="BlastEQ/image099.gif" BORDER=0 height=23 width=49>
+be the two values of <img  SRC="BlastEQ/Theata.gif" width=8 height=11 border=0> where&nbsp;
+<img SRC="BlastEQ/image100.gif" BORDER=0 height=24 width=44>if&nbsp;
+<img SRC="BlastEQ/image101.gif" BORDER=0 height=27 width=208>.</div>
+
+<br>&nbsp;
+<div class="Section1"></div>&nbsp;
+
+<br>
+<center>
+<p><img SRC="BlastEQ/image102.jpg" BORDER=0 height=131 width=240></center>
+
+
+<p class="Section1">&nbsp;Then
+<center>
+<p><img SRC="BlastEQ/image103.gif" BORDER=0 height=48 width=609></center>
+
+
+<p class="Section1">For simplicity, assume that&nbsp;<img SRC="BlastEQ/image104.gif" BORDER=0 height=24 width=61>
+so that the values of&nbsp;<img SRC="BlastEQ/image105.gif" BORDER=0 height=23 width=16>
+and&nbsp;<img SRC="BlastEQ/image106.gif" BORDER=0 height=23 width=19> can be found
+by solving
+<center>
+<p><img SRC="BlastEQ/image107.gif" BORDER=0 height=41 width=207></center>
+
+
+<p class="Section1">for q. Isolate the radical, square both sides, and
+simplify to get&nbsp;<img SRC="BlastEQ/image108.gif" BORDER=0 height=25 width=221>.
+Use the quadratic formula to get
+<center>
+<p><img SRC="BlastEQ/image109.gif" BORDER=0 height=51 width=195></center>
+
+
+<p class="Section1"><img SRC="BlastEQ/image105.gif" BORDER=0 height=23 width=16>
+and&nbsp;<img SRC="BlastEQ/image106.gif" BORDER=0 height=23 width=19> are the minus
+and plus roots, respectively. The graph of Fpos for values of e ranging
+from 0.5 to 5 is given here:
+<br>&nbsp;
+<div class="Section1"></div>&nbsp;
+
+<br>
+<center>
+<p><img SRC="BlastEQ/image110.jpg" BORDER=0 height=189 width=254></center>
+
+
+<p class="Section1">Note that the cumulative distribution functions are
+zero if&nbsp;<img SRC="BlastEQ/image111.gif" BORDER=0 height=19 width=37> and equal
+to 1 if&nbsp;<img SRC="BlastEQ/image112.gif" BORDER=0 height=24 width=69>. Differentiate
+Fpos and simplify to obtain the probability density function
+<center>
+<p><img SRC="BlastEQ/image113.gif" BORDER=0 height=51 width=223></center>
+
+
+<p class="Section1">The graph of this function for values of e ranging
+from 0.5 to 5 is
+<br>&nbsp;
+<div class="Section1"></div>&nbsp;
+
+<br>
+<center>
+<p><img SRC="BlastEQ/image114.jpg" BORDER=0 height=178 width=240></center>
+
+<div class="Section1"></div>
+
+<br>
+
+<p class="Section1">Note that the cumulative distribution has a vertical
+tangent at&nbsp;<img SRC="BlastEQ/image115.gif" BORDER=0 height=24 width=69>. If
+e is large, then it is more likely for the projectile to fall near the
+maximum. If&nbsp;<img SRC="BlastEQ/image030.gif" BORDER=0 height=19 width=37> is
+small, then fpos is also large near <nobr>x = 0</nobr>.
+If a fireworks display is exploding high enough, it would be safer to stand
+under it than near the maximum range of the sparks! (That is, assuming
+that all the projectiles have the same velocity.) If the explosion is too
+low, the U-shaped distribution shows that it would not be safe to stand
+directly under the explosion...
+<br>&nbsp;
+<div class="Section1"></div>&nbsp;
+
+<h3 class="Section1">
+Range when shooting from level ground</h3>
+
+<div class="Section1">Let F0 be the cumulative distribution function when&nbsp;
+<nobr><i>e</i> = 0</nobr>.
+The possible angles <img  SRC="BlastEQ/Theata.gif" width=8 height=11 border=0> range from 0 to&nbsp;
+<img SRC="BlastEQ/image038.gif" BORDER=0 height=41 width=17>.
+Let&nbsp;<img SRC="BlastEQ/image105.gif" BORDER=0 height=23 width=16> and&nbsp;
+<img SRC="BlastEQ/image106.gif" BORDER=0 height=23 width=19>
+be the same angles as before. Then</div>
+
+<center>
+<p><img SRC="BlastEQ/image117.gif" BORDER=0 height=45 width=169></center>
+
+
+<p class="Section1">Differentiate and simplify to get
+<br>&nbsp;
+<div class="Section1"></div>&nbsp;
+
+<br>
+<center>
+<p><img SRC="BlastEQ/image118.gif" BORDER=0 height=47 width=123></center>
+
+<div class="Section1"></div>
+
+<br>
+
+<p class="Section1">Here are the graphs of the cumulative and density functions
+we just derived:
+<br>&nbsp;
+<div class="Section1"></div>&nbsp;
+
+<div class="Section1">&nbsp;
+<table BORDER=0 CELLSPACING=0 CELLPADDING=0 >
+<caption><tbody>
+<br></tbody></caption>
+
+<tr>
+<td VALIGN=TOP WIDTH="319">
+<center><img SRC="BlastEQ/image119.jpg" BORDER=0 height=187 width=252></center>
+</td>
+
+<td VALIGN=TOP WIDTH="319">
+<center><img SRC="BlastEQ/image120.jpg" BORDER=0 height=196 width=264></center>
+</td>
+</tr>
+
+<tr>
+<td VALIGN=TOP WIDTH="319">
+<center>Cumulative Distribution Function F0</center>
+</td>
+
+<td VALIGN=TOP WIDTH="319">
+<center>Probability Density Function f0</center>
+</td>
+</tr>
+</table>
+</div>
+
+<div class="Section1"></div>
+
+
+<p class="Section1">An application for this case is that fireworks shooting
+randomly from the ground are more likely to fall near the maximum range.
+<br>&nbsp;
+<div class="Section1"></div>&nbsp;
+
+<h3 class="Section1">
+Range when shooting from a hole</h3>
+
+<div class="Section1">Let Fneg be the cumulative distribution function
+when&nbsp;<img SRC="BlastEQ/image042.gif" BORDER=0 height=19 width=36>. The possible
+angles <img  SRC="BlastEQ/Theata.gif" width=8 height=11 border=0> range from&nbsp;
+<img SRC="BlastEQ/image121.gif" BORDER=0 height=24 width=57>
+to&nbsp;<img SRC="BlastEQ/image038.gif" BORDER=0 height=41 width=17>. Let&nbsp;
+<img SRC="BlastEQ/image105.gif" BORDER=0 height=23 width=16>
+and&nbsp;<img SRC="BlastEQ/image106.gif" BORDER=0 height=23 width=19> be the same
+angles as before. There are two possible cases when computing Fneg because
+x is not zero at the smallest possible angle,&nbsp;<img SRC="BlastEQ/image121.gif" BORDER=0 height=24 width=57>.</div>
+
+<center>
+<p><img SRC="BlastEQ/image122.gif" BORDER=0 height=88 width=351></center>
+
+
+<p class="Section1">The derivative of the first piece is the almost the
+same as the derivative of Fpos. The derivative of Fneg simplifies to
+<br>&nbsp;
+<div class="Section1"></div>&nbsp;
+
+<br>
+<center>
+<p><img SRC="BlastEQ/image123.gif" BORDER=0 height=101 width=547></center>
+
+<div class="Section1"></div>
+
+<br>
+
+<p class="Section1">Here are the graphs of the cumulative and density functions
+we just derived for values of e ranging from -.9 to -.1:
+<br>&nbsp;
+<div class="Section1"></div>&nbsp;
+
+<div class="Section1">&nbsp;
+<table BORDER CELLSPACING=0 CELLPADDING=0 >
+<caption><tbody>
+<br></tbody></caption>
+
+<tr>
+<td VALIGN=TOP WIDTH="319">
+<center><img SRC="BlastEQ/image124.jpg" BORDER=0 height=172 width=232></center>
+</td>
+
+<td VALIGN=TOP WIDTH="319">
+<center><img SRC="BlastEQ/image125.jpg" BORDER=0 height=169 width=228></center>
+</td>
+</tr>
+
+<tr>
+<td VALIGN=TOP WIDTH="319">
+<center>Cumulative Distribution Function Fneg</center>
+</td>
+
+<td VALIGN=TOP WIDTH="319">
+<center>Probability Density Function fneg</center>
+</td>
+</tr>
+</table>
+</div>
+
+<div class="Section1"></div>
+
+
+<p class="Section1">As before, the probability density blows up near the
+maximum x value. One application is if an enemy is firing a cannon randomly
+at you while you are on a plateau. It is safer to wait near the edge of
+the cliff closer to the enemy, than near the cannon's maximum
+range.
+<h3 class="Section1">
+Biographical Sketches</h3>
+
+<div class="Section1"><a href="http://www.hsu.edu/default.aspx?id=2538" TARGET=_window>Michael
+Lloyd</a> received his B.S. in <a href="http://www.engg.ksu.edu/CHEDEPT/home.html" TARGET=_window>Chemical
+Engineering</a> in 1984 and his Ph.D. in <a href="http://www.math.ksu.edu/math/" TARGET=_window>Mathematics</a>
+from <a href="http://www.ksu.edu/TARGET=_window">Kansas State University</a> in 
+<a href="http://www.manhattan.org/visitguide/visitor.html" TARGET=_window>Manhattan</a>.&nbsp;
+He has presented papers at meetings of the <a href="http://www.maa.org/" TARGET=_window>Mathematical
+Association of America</a>, the Arkansas Conference on Teaching, and the
+<a href="http://www.ams.org/" TARGET=_window>American Mathematical Society.</a> He has
+been at <a href="http://www.hsu.edu/" TARGET=_window>Henderson State University</a> since
+August 1993.</div>
+<BR>
+
+<p class="Section1"><a href="../index.htm" TARGET=_window>William
+Deich</a> was a student at <a href="http://www.broward.edu/" TARGET=_window>Broward
+Community College</a> in <a href="http://www.davie-fl.gov/Pages/index" TARGET=_window>Davie, FL</a> 
+when he suggested this problem to 
+<a href="http://www.hsu.edu/default.aspx?id=2538" TARGET=_window>Dr. Michael Lloyd</a>.&nbsp; 
+He has since recieved his A.A. degree in Physics with departmental
+awards in mathematics and physical science from <a href="http://www.broward.edu/" TARGET=_window>BCC</a> in 2000
+and moved on the the <a href="http://www.ufl.edu/" TARGET=_window>University of Florida</a> 
+in <a href="http://www.cityofgainesville.org/" TARGET=_window>Gainesville, FL</a>
+where he recieved his B.S. in computer science magna cum laudi in 2005.
+
+<center>
+<p><a href="http://www.hsu.edu/default.aspx?id=3456" TARGET=_window> H.S.U. Academic Forum Home Page</a></center>
+</td>
+</tr>
+
+<tr>
+<td class="footer">
+<HR>
+<B>Disclaimer:</B> Henderson State University and the Office
+of Computer and Communication Services assume no responsibility for any
+information or representations contained in the student/faculty/alumni
+web pages. These web pages and any opinions, information or representations
+contained therein are the creation of the particular individual or organization
+and do not necessarily reflect the opinion of Henderson State University
+or its Office of Computer and Communication Services. All individuals publishing
+materials on the Henderson State University Web Server understand that
+the submission, installation, copying, distribution, and use of such materials
+in connection with the Web Server will not violate any other party's proprietary
+rights.&nbsp;</td>
+</tr>
+</table>
+
+</body>
+</html>

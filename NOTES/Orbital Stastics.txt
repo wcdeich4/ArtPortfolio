@@ -1,0 +1,61 @@
+Used to determine that the Solar Lion should reach Mars the following 
+night
+
+
+December 14, 2008, 1:38:32 PM
+------------------------------
+Orbial mechanics
+
+Slingshot speed:
+2u + V
+u = moon speed
+V = approach velocity
+
+Apollo 12
+velocity at closest approach would be 8,239
+
+In the next 3 hours prior to Lunar Orbit Insertion, the 
+velocity will just about double, going from the current 
+4,213 feet per second to something on the order of 8,000 feet per second."
+
+4213X2 = 8426
+
+
+
+MOON 
+----
+Mean Orbital Velocity = 1.03 km/s
+
+
+MARS
+----
+    * Perihelion distance 128.6 million miles,
+    * aphelion distance 160 million miles.
+
+EARTH
+-----
+# Closest to Sun (perihelion) 147.1 million km (91.5 million miles) about Jan. 3
+# Farthest from Sun (aphelion) 152.1 million km (94.5 million) miles about July 4 
+
+
+Let's use Eath's farthest distance (in our favor), but also use Mars' farthest distance
+b/c we're really going to a station in the asteroid belt
+
+
+Also since we don't hear the pilot be cleared by Demos control, we can assume Mars 
+isn't at closest approach to Earth right now (general case).
+
+(check if manuscript change is necessary)
+
+
+
+
+
+
+The diameter of the earth at the equator is 7,926.41 miles (12,756.32 kilometers).
+
+
+
+
+
+

@@ -1,0 +1,800 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="Author" content="William Charles Deich IV">
+   <meta name="GENERATOR" content="Mozilla/4.7 [en]C-CCK-MCD EBM-Compaq1  (WinNT; U) [Netscape]">
+   <meta name="Description" content="Research I did leading up to  my senior project">
+   <title>Literature Search</title>
+</head>
+<body text="#000000" bgcolor="#FFFFFF" link="#0000FF" vlink="#FF00FF" alink="#FF0000">
+
+<center><font face="Monotype Corsiva"><font size=+4>Literature Search</font></font></center>
+
+<p>Before this project could be completed, the following area needed to
+be mastered:
+<ol>
+<li>
+Windows Programming</li>
+
+<li>
+Dialog Boxes</li>
+
+<li>
+File IO</li>
+
+<li>
+Textures in OpenGL</li>
+
+<li>
+Vertex Arrays</li>
+
+<li>
+Picking in OpenGL</li>
+</ol>
+<b><u>Windows Programming</u>:</b>
+<br>Windows programs currently come in two flavors:&nbsp; SDK and MFC.&nbsp;
+The Standard Development Kit" (SDK) programs have existed since Windows
+1.0 way back in 1985 <b>(Petzold 9).</b>&nbsp; "Microsoft Foundation Classes
+(MFC) are a collection of C++ classes from Microsoft that simplify the
+creation of Windows applications" <b>(<font color="#000000">Gianni</font>
+and Keogh 20)</b> when used with automated wizards.&nbsp; However, trying
+to modify the MFC code manually can be&nbsp; a nightmare.
+<p>Even the SDK code, which is easier to manipulate by hand, can look like
+a "horrible mess" at first <b>(Hawkins and Astle 22).</b>&nbsp; To begin
+with, the entry of the program is <tt>int WINAPI WinMain(HINSTANCE hInstance,
+HINSTANCE hPrevInstance, LPSTR lpCmdLine,int nCmdShow)</tt> <b>(Petzold
+14)</b>, instead of just the standard <tt>int main(int argc, char* argv[])</tt>
+which UNIX / DOS programmers may be used to <b>(Kernighan and Ritchie 115).</b>&nbsp;
+WINAPI is <tt>#define'd</tt> as <tt>__stdcall</tt>.&nbsp; It effects how
+the compiler generates the machine code; most function calls built into
+Windows are declared as WINAPI.&nbsp;&nbsp; <tt>hInstance</tt> is merely
+a number which acts as a "handle" for this program.&nbsp; The
+<tt>hPrevInstance</tt>
+is always NULL (0) in modern versions of Windows.&nbsp; <tt>lpCmdLine</tt>
+is a 'long pointer' to a string, namely "the command line used to run the
+program."&nbsp; Some programs use this pointer to store a file in memory
+when the program begins.&nbsp; The <tt>nCmdShow</tt> tells the program
+whether it should begin maximized or minimized.&nbsp; <b>(Petzold 16)</b>
+<p>The other strange thing about Windows code is the "Windows Message Procedure"
+or "WinProc" for short.&nbsp; All programmers in any language are familiar
+with the concept of calling a function -- but "WinProc" is a function which
+the operating system calls!&nbsp; That's right!&nbsp; When Windows wants
+to communicate with your program, it does so by sending a message to the
+WinProc function inside your program <b>(Petzold 66)</b>!&nbsp; The function
+prototype of WinProc is: <tt>LRESULT CALLBACK WinProc(HWND, UINT, WPARAM,
+LPARAM)</tt>&nbsp; <b>(Petzold 44).</b>&nbsp; <tt><font size=+1>CALLBACK</font></tt>
+is also #define'd as <tt>__stdcall</tt> <b>(Petzold 49).</b>
+<br>For an example of a Windows SDK program that works with OpenGL, please
+see <a href="HelloWin.zip">HelloWin</a>.
+<p><b><u>Dialog Boxes</u>:</b>
+<br>A dialog box is a window class used to make input and output between
+the user and the program easier.&nbsp; Dialog boxes can be modal, or modeless.&nbsp;
+Modal dialog boxes do not allow the user to return the to the main program
+until OK or CANCEL is clicked.&nbsp;&nbsp; Modeless dialogs allow the user
+to click back and forth.&nbsp; <b>(Giannini and Keogh 70)</b>&nbsp; The
+Windows common dialog box library (commdlg.h) also includes function calls
+for standardized dialog boxes for tasks such as: open &amp; saving files,
+searching and replacing text, picking colors, picking fonts, and printing
+<b>(Petzold
+538).</b>&nbsp; In Visual Studio, many of the attributes of dialog boxes
+are set in the
+<i>dialog editor</i>, and stored the the <i>resource script</i>
+file, with a .rc extenuation.&nbsp; Dialog boxes can have menus, and even
+produce child windows like the main program window.&nbsp; Also, like the
+main program, they need a window procedure, often abbreviated as "DlgProc."&nbsp;
+The function prototype of the dialog window procedure is:&nbsp; <tt>LRESULT
+CALLBACK DlgProc(HWND hdlg, UINT message, WPARAM wParam, LPARAM lParam)
+</tt><b>(Giannini
+and Keogh 70, 72)</b>&nbsp; In fact, a Windows program can consist of nothing
+more than a single dialog box <b>(Petzold 529).</b>&nbsp; See&nbsp; <a href="Dialogs.zip">Dialogs.zip</a>
+for some windows examples.
+<p>Dialog Boxes are called with the functions&nbsp; DialogBox(HINSTANCE<tt>
+hInstance, LPCTSTR lpTemplate, HWND hWndParent, DLGPROC lpDialogFunc</tt>)
+<b>or</b>&nbsp;
+DialogBoxParam(HINSTANCE<tt> hInstance, LPCTSTR lpTemplate, HWND hWndParent,
+DLGPROC lpDialogFunc, LPARAM dwInitParam</tt>).
+<p><u>Dialog Box parameter meanings</u>:
+<ul>
+<li>
+<tt>hInstance</tt> -- program instance</li>
+
+<li>
+<tt>lpTemplate</tt> -- C style string which identifies the dialog box.&nbsp;
+The macro MAKEINTRESOURCE() can be used to get this C string from the dialog
+ID.</li>
+
+<li>
+<tt>hWndParent</tt> -- parent window.&nbsp; For modal dialogs, the parent
+window is disabled as long as the dialog is open.&nbsp; It can be zero
+is there is no parent window.</li>
+
+<li>
+<tt>lpDialogFunc</tt> -- function pointer to the DlgProc.</li>
+</ul>
+DialogBoxParam has one extra parameter <tt>dwInitParam</tt>.&nbsp; This
+is a 32 bit integer which will be passed to the DlgProc function as the
+lParam value when the <tt>WM_INITDIALOG</tt> message is sent.&nbsp; <b>(Giannini
+and Keogh 74)</b>
+<p><b><u>File IO</u>:</b>
+<br>At first glance, File IO is relatively straight forward.&nbsp; However,
+in this project, file IO was complicated by <b>(1)</b> Windows specific
+coding, and <b>(2)</b> the .OBJ format.
+<p><b>(1)</b>&nbsp; In Windows code, the functions <tt>GetOpenFileName(OPENFILENAME
+*ofn)</tt> and <tt>GetSaveFileName(OPENFILENAME *ofn)</tt> provide the
+familiar Open File, and Save As dialog boxes <b>(Petzold 550).</b>&nbsp;
+What's tricky about them is that they involve two levels of indirection.
+<tt><font size=+1>OPENFILENAME</font></tt>
+is a C structure which contains a number of pointers.&nbsp; Two of them,
+specifically <tt>lpstrFile</tt> and <tt>lpstrFileTitle</tt> are pointers
+to C strings, and need to be stored with the base address of the file name
+buffer and the file title buffer respectively.&nbsp; These functions then
+take a pointer to the <tt><font size=+1>OPENFILENAME</font></tt> structure.&nbsp;
+In windows - specific jargon, "file name" refers to the full path + file
+name, and "file title" refers to just the name of the file itself. <b><nobr>(Petzold
+561-563)</nobr></b>&nbsp; Since you don't know the name of the file before
+the user selects it in the dialog, a novice programmer might try to store
+<tt>NULL</tt>
+to both of these.&nbsp; However, f the
+<tt>lpstrFile</tt> and <tt>lpstrFileTitle</tt>
+pointers do not contain memory addresses for valid arrays <i>before</i>
+the <tt>GetOpenFileName(..) or GetSaveFileName()
+</tt>dialogs are called,
+the program will cause a memory access violation and crash!!!
+<p><b>(2)</b>&nbsp; The OBJ format, created by Wavefront, is a standard
+ASCII format for representing lines, dots, polygons, curves and even surfaces.&nbsp;
+OBJ files are composed of keywords which may or may not be followed by
+associated data.&nbsp; The '#' symbol indicates that every thing to the
+end of the line is a comment, and they can also have added white space
+for readability <b>(O'Reilly web).</b>&nbsp; The following is a brief summery:
+<br>&nbsp;
+<br>&nbsp;
+<table BORDER=0 CELLSPACING=0 CELLPADDING=0 COLS=3 WIDTH="100%" >
+<tr>
+<td VALIGN=TOP>
+<table BORDER >
+<caption><b><u>Element Keywords</u></b></caption>
+
+<tr>
+<td><u>Keyword</u></td>
+
+<td><u>Meaning</u></td>
+</tr>
+
+<tr>
+<td>f</td>
+
+<td>face</td>
+</tr>
+
+<tr>
+<td>l</td>
+
+<td>line</td>
+</tr>
+
+<tr>
+<td>p</td>
+
+<td>point</td>
+</tr>
+
+<tr>
+<td>surf</td>
+
+<td>surface</td>
+</tr>
+
+<tr>
+<td>curv</td>
+
+<td>curve</td>
+</tr>
+
+<tr>
+<td>curv2</td>
+
+<td>2D curve</td>
+</tr>
+</table>
+</td>
+
+<td VALIGN=TOP>
+<table BORDER >
+<caption><b><u>Vertex Keywords</u></b></caption>
+
+<tr>
+<td><u>Keyword</u></td>
+
+<td><u>Meaning</u></td>
+</tr>
+
+<tr>
+<td>v</td>
+
+<td>Geometric Vertex (x y z)</td>
+</tr>
+
+<tr>
+<td>vt</td>
+
+<td>Texture Vertex (u v)</td>
+</tr>
+
+<tr>
+<td>vn</td>
+
+<td>Normal Vertex (x y z)</td>
+</tr>
+</table>
+</td>
+
+<td VALIGN=TOP>
+<center><table BORDER >
+<caption><b><u>Grouping Keywords</u></b></caption>
+
+<tr>
+<td><u>Keyword</u></td>
+
+<td><u>Meaning</u></td>
+</tr>
+
+<tr>
+<td>g</td>
+
+<td>group name</td>
+</tr>
+
+<tr>
+<td>s</td>
+
+<td>smooth group</td>
+</tr>
+
+<tr>
+<td>mg</td>
+
+<td>merge group</td>
+</tr>
+
+<tr>
+<td>o</td>
+
+<td>object name</td>
+</tr>
+</table></center>
+
+<div align=right><b>(O'Reilly web)</b></div>
+</td>
+</tr>
+</table>
+
+<br>&nbsp;
+<table BORDER=0 CELLSPACING=0 CELLPADDING=0 COLS=2 WIDTH="100%" >
+<tr>
+<td VALIGN=TOP>
+<table BORDER >
+<caption><b><u>Curve &amp; Surface Keywords</u></b></caption>
+
+<tr>
+<td><u>Keyword</u></td>
+
+<td><u>Meaning</u></td>
+</tr>
+
+<tr>
+<td>deg</td>
+
+<td>Degree</td>
+</tr>
+
+<tr>
+<td>bmat</td>
+
+<td>basis matrix</td>
+</tr>
+
+<tr>
+<td>step</td>
+
+<td>step size</td>
+</tr>
+
+<tr>
+<td>cstype</td>
+
+<td><i>C</i>urve or <i>S</i>urface type</td>
+</tr>
+
+<tr>
+<td>param</td>
+
+<td>parameter values</td>
+</tr>
+
+<tr>
+<td>trim</td>
+
+<td>outer trimming loop</td>
+</tr>
+
+<tr>
+<td>hole</td>
+
+<td>inner trimming loop</td>
+</tr>
+
+<tr>
+<td>scrv</td>
+
+<td>special curve</td>
+</tr>
+
+<tr>
+<td>sp</td>
+
+<td>special point</td>
+</tr>
+
+<tr>
+<td>end</td>
+
+<td>end statement</td>
+</tr>
+
+<tr>
+<td>con</td>
+
+<td>connect</td>
+</tr>
+</table>
+</td>
+
+<td VALIGN=TOP>
+<table BORDER >
+<caption><b><u>Render Keywords</u></b></caption>
+
+<tr>
+<td><u>Keyword</u></td>
+
+<td><u>Meaning</u></td>
+</tr>
+
+<tr>
+<td>bevel</td>
+
+<td>bevel interpolation</td>
+</tr>
+
+<tr>
+<td>c_interp</td>
+
+<td>color interpolation</td>
+</tr>
+
+<tr>
+<td>d_interp</td>
+
+<td>dissolve interpolation</td>
+</tr>
+
+<tr>
+<td>lod</td>
+
+<td>level of detail</td>
+</tr>
+
+<tr>
+<td>mtllib</td>
+
+<td>material library file</td>
+</tr>
+
+<tr>
+<td>usemtl</td>
+
+<td>material name</td>
+</tr>
+
+<tr>
+<td>shadow_obj&nbsp;</td>
+
+<td>shadow casting</td>
+</tr>
+
+<tr>
+<td>trace_obj</td>
+
+<td>ray tracing</td>
+</tr>
+
+<tr>
+<td>ctech</td>
+
+<td>curve approx technique</td>
+</tr>
+
+<tr>
+<td>stech</td>
+
+<td>surface approx technique</td>
+</tr>
+</table>
+
+<div align=right><b>(O'Reilly web)</b></div>
+</td>
+</tr>
+</table>
+
+<p>The render keyword 'mtllib' gives the name of the file which contains
+the material properties.&nbsp; This file, which usually has a .mtl file
+extension, has the following format:
+<br>&nbsp;
+<table BORDER >
+<caption><b><u>Material File Format</u></b></caption>
+
+<tr>
+<td><u>Keyword</u></td>
+
+<td><u>Format</u></td>
+
+<td><u>Meaning</u></td>
+
+<td><u>Default</u></td>
+
+<td></td>
+</tr>
+
+<tr>
+<td>Ka</td>
+
+<td>r g b</td>
+
+<td>ambient color</td>
+
+<td>0.2&nbsp; 0.2&nbsp; 0.2</td>
+
+<td><b>(Burkardt web)</b></td>
+</tr>
+
+<tr>
+<td>Kd</td>
+
+<td>r g b</td>
+
+<td>diffuse color</td>
+
+<td>0.8&nbsp; 0.8&nbsp; 0.8</td>
+
+<td><b>"</b></td>
+</tr>
+
+<tr>
+<td>Ks</td>
+
+<td>r g b</td>
+
+<td>specular color</td>
+
+<td>1.0&nbsp; 1.0&nbsp; 1.0</td>
+
+<td><b>"</b></td>
+</tr>
+
+<tr>
+<td>Ke</td>
+
+<td>r g b</td>
+
+<td>emissive color</td>
+
+<td>0.0&nbsp; 0.0&nbsp; 0.0</td>
+
+<td><b>(Baas web)</b></td>
+</tr>
+
+<tr>
+<td>Ns</td>
+
+<td>s</td>
+
+<td>specular exponent</td>
+
+<td>0.0</td>
+
+<td><b>(Burkardt web)</b></td>
+</tr>
+
+<tr>
+<td>Tr</td>
+
+<td>alpha</td>
+
+<td>transparency</td>
+
+<td>1.0 <font size=-1>(full opacity)</font></td>
+
+<td><b>"</b></td>
+</tr>
+
+<tr>
+<td>d</td>
+
+<td>alpha</td>
+
+<td>transparency</td>
+
+<td>1.0</td>
+
+<td><b>"</b></td>
+</tr>
+
+<tr>
+<td>illum</td>
+
+<td>n</td>
+
+<td>illumination mode</td>
+
+<td>2</td>
+
+<td><b>(Baas web)</b></td>
+</tr>
+
+<tr>
+<td>map_Ka</td>
+
+<td>string</td>
+
+<td>texture file name</td>
+
+<td>n/a</td>
+
+<td><b>(Burkardt web)</b></td>
+</tr>
+</table>
+
+<p><b><u>Textures in OpenGL</u>:</b>
+<br>"In a nutshell, texture mapping allows you attach images to polygons
+in a nice, realistic manner" <b>(Hawkins, and Astle 230).</b>&nbsp; In
+memory, textures are stored as rectangular arrays.&nbsp; 2D arrays may
+appear most obvious since almost all images in a computer are rectangular.&nbsp;
+However, 1D and 3D array images are also used.&nbsp; The texture is transformed
+along with the polygon; that is to say that as the polygon is rotated,
+scaled or moved, the texture is rotated, scaled or moved with it. <b>(Hawkins,
+and Astle 230-231)</b>
+<p>Each element in the texture array is referred to as a "texel" <b>(Shreiner
+et al 361)</b>, and you control how they are applied to the polygon face
+by specifying "texture coordinates" in the range of 0.0 to 1.0.&nbsp; If
+you want to graph an entire 2D image over a square, then the texture coordinates
+might be something like:
+<br><img SRC="PIC/TexST.gif" height=276 width=289>
+<br><b>(Hawkins, and Astle 241).</b>
+<p>While there are nearly an infinite number of ways to interpolate texture
+coordinates between these four extreme points, three of the most common
+are:&nbsp; <b>(1)</b> Planar, <b>(2)</b> Cylindrical, and <b>(3)</b> spherical.
+<p><b>(1)</b> Planar texturing means that the (s,t) coordinates are merely
+linear interpolations based on the (x,y) (y,z) or (x,z) coordinates of
+the polygon's vertices.&nbsp; Using a simple translation of axes formula
+<b>(Swokowski
+and Cole 277)</b>, it is not hard to come up with the following generic
+formula:
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b><tt>tex</tt></b> = (<b>x<sub>i</sub></b>
++ range/2 - center) / range
+<p>where <b><tt>tex</tt></b> is is either <b>s</b> or <b>t</b>, and <b>x<sub>i</sub></b>
+is any axis which is used to interpolate that texture coordinate, range
+is the difference between the maximum and minimum <b>x<sub>i</sub></b>,
+and center is the middle of that range.&nbsp; E.g., if the x-axis is used
+to interpolate the <b>s</b> texture coordinate, and the polygon's x-coordinates
+run from 5 to 10, then the formula for s would be: <nobr><b>s</b> = (<b>x</b>
+- 5) / 5</nobr>.
+<p><b>(2)</b>&nbsp; Cylindrical texturing means that the image is wrapped
+around the polygon model like a label on a Pepsi can.&nbsp; If the object
+has symmetry around the z-axis, then it makes sense to interpolate the
+<b>s</b>
+coordinate based on the angle&nbsp;<img SRC="PIC/Theata.gif" height=11 width=8>
+in the x-y plane, and interpolate <b>t</b> based on the z coordinate <b>(Hearn
+and Baker 631, 622).</b>&nbsp; This leads to formulas like:
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>s</b> = arctan( y / x
+)&nbsp; / (2*PI)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>t</b> = ( <b>z</b> +
+<b>z</b>range<b>/2</b>
+- <b>z</b>center) / <b>z</b>range
+<p>There are "bumps in the calculations" with this method though - the
+arctangent function is only clearly defined on the range from 0 to PI/2,
+so you need to build some artificial logic into the algorithm to reliably
+predict which quadrant you're in.&nbsp; Also, there is at least one "seam"
+where one end of the image meets the other end; texture coordinate along
+this seam cannot be shared, whereas they are everywhere else.
+<p><b>(3)</b>&nbsp; Spherical texturing uses the normals of the surface
+to approximate where the texture points would end up if the image was wrapped
+around the object like, well, a sphere.&nbsp; This is done by using the
+arcsine function to measure how far the normals differ from perpendicular:
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>s</b> = arcsin(Nx) / PI
++ 0.5
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>t</b> = arcsin(Ny) /
+PI + 0.5
+<p>However, the polygon normals previously stored for lightning may not
+be the ones to use for texturing, especially for "flat faced" objects like
+a cube, where the lightning normals are all the same for each face; this
+would result in a single texel being smeared over the entire face.&nbsp;
+In these cases the "texture normals" are usually calculated by subtracting
+the mathematical center of the object from each vertex.&nbsp; <b>(Dunlop
+web)</b>
+<p>Once your texture map is created, and you've decided how to distribute
+the texture coordinates, there are still a few issues to deal with.&nbsp;
+Unless you're doing 2D graphics, and you measure the size of your polygons
+to match the size of the image exactly, there will probably not be an exact
+1:1 correspondence between the 'texels' and the 'pixels' on the screen.&nbsp;
+If the image is being shrunk, then one pixel represents several texels
+- this is called "<i>minification</i>."&nbsp; If the image is being enlarged,
+then each texel covers several pixels - this is called "<i>magnification</i>."&nbsp;
+OpenGL uses the command glTexParameteri(...) to let the programmer decide
+whether to do a bilinear interpolation in these cases, or mearly take the
+nearst texel.&nbsp; <b>(Hawkins, and Astle 241)</b>&nbsp; Also, OpenGL
+only supports images which are square and powers of two, unless mipmaps
+are used <b>(Shreiner et al 371).</b>&nbsp; Mipmaps provide for different
+images to be used for different sizes of the same texture as it appears
+on the screen <b>(Shreiner et al 391).</b>&nbsp; These images can be provided
+one at a time, or calculated automatically by OpenGL <b>(Shreiner et al
+391, 398).</b>
+<p><b><u>Vertex Arrays</u>:</b>
+<br>OpenGL supports a number of array functions which can boost proformance
+speed by reducing the number of function calls <b>(Shreiner et al 67)</b>,
+and save memory <b>(Hawkins, and Astle 332).</b>&nbsp; There are three
+steps to using Vertex Arrays in OpenGL: <b>(1)</b> enable up to eight array
+data options, <b>(2)</b> assign an array to each option you wish to use,
+and <b>(3)</b> draw with the data <b>(Shreiner et al 67,68).</b>
+<p><b>(1)</b>&nbsp; The options are activated with the command, <tt>void
+glEnableClientState(GLenum array)</tt>.&nbsp; When you're done with them
+you can disable them with&nbsp; the command, <tt>void glDisableClientState(GLenum
+array)</tt>.&nbsp; The parameter 'array' is not the array itself, but a
+flag that indicates which option you wish to turn on or off.&nbsp; <b>(Hawkins,
+and Astle 329)</b>&nbsp; The options are: <tt>GL_VERTEX_ARRAY, GL_COLOR_ARRAY,
+GL_SECONDARY_COLOR_ARRAY, GL_INDEX_ARRAY, GL_NORMAL_ARRAY, GL_FOG_COORDINATE_ARRAY,
+GL_TEXTURE_COORD_ARRAY and GL_EDGE_FLAG_ARRAY</tt> <b>(Shreiner et al 68).</b>
+<p><b>(2)</b>&nbsp; Each option has its own function to specify an array
+containing the data.&nbsp; The prototypes are:
+<p><tt>void glVertexPointer(GLint size, GLenum type, GLsizei stride, const
+GLvoid *pointer);</tt>
+<br><tt>void glColorPointer(GLint size, GLenum type, GLsizei stride, const
+GLvoid *pointer);</tt>
+<br><tt>void glSecondaryColorPointer(GLint size, GLenum type, GLsizei stride,
+const GLvoid *pointer);</tt>
+<br><tt>void glTexCoordPointer(GLint size, GLenum type, GLsizei stride,
+const GLvoid *pointer);</tt>
+<br><tt>void glIndexPointer(GLenum type, GLsizei stride, const GLvoid *pointer);</tt>
+<br><tt>void glNormalPointer(GLenum type, GLsizei stride, const GLvoid
+*pointer);</tt>
+<br><tt>void glFogCoordPointer(GLenum type, GLsizei stride, const GLvoid
+*pointer);</tt>
+<br><tt>void glEdgeFlagPointer(GLsizei stride, const GLvoid *pointer);</tt>
+<p><i><tt>size</tt></i>&nbsp; is the number of coordinates per vertex (2,
+3, or 4).&nbsp; <i><tt>type</tt></i>&nbsp; indicates the datatype of the
+array, and must be: <tt>GL_SHORT, GL_INT, GL_FLOAT</tt> or <tt>GL_DOUBLE</tt>.
+<i><tt>stride</tt></i>&nbsp;
+is the number of elements between each vertex, texture coordinate, etc
+in the array.&nbsp; If strid is zero, then the array contains only one
+type of data, one right after another.&nbsp; <i><tt>*pointer</tt></i> is
+the memory address of the beginning of the array.&nbsp; <b>(Shreiner et
+al 70).</b>
+<p><b>(3)</b>&nbsp; OpenGL offers several functions to draw the data in
+the arrays.&nbsp; <tt><u>void glArrayElement(GLint index);</u></tt>&nbsp;
+is the simpliest, but probably the most <i>in</i>efficient <b>(Hawkins,
+and Astle 333).</b>&nbsp; A call to <tt>glArrayElement(j)</tt> causes all
+of the data in the activated arrays in position <tt>j</tt> to be rendered
+to the screen.&nbsp; Therefore, you can 'hop, skip and jump around the
+arrays<i>'</i> to get data wherever you want it <b>(Shreiner et al 73).</b>&nbsp;
+Like in this triangle for example:
+<br><img SRC="PIC/VertexArrays1.gif" height=175 width=286>
+<p><tt><u>void glDrawArrays(GLenum mode, GLint first, GLsizei count)</u>;</tt>&nbsp;
+starts at index <tt>first</tt> and goes to index <tt><i>first</i>+<i>count</i>-1</tt>
+rendering polygon primitives of type <i><tt>mode</tt></i>.&nbsp; <i><tt>mode</tt></i>
+can be <font size=-1>GL_POLYGON, GL_QUADS, GL_TRIANGLES, GL_LINES, GL_POINTS</font>,
+etc. <b>(Hawkins, and Astle 332)</b>&nbsp; Like this sequence of triangles:
+<br><img SRC="PIC/VertexArrays2.gif" height=126 width=286>
+<p><tt><u>void glDrawElements(GLenum mode, GLsizei count, GLenum type,
+const GLvoid *indicies)</u>;</tt>&nbsp; is simular to <tt>glDrawArrays(<font size=-2>...</font>)</tt>,
+but it takes a pointer to <b>another</b> array which specifies the indicies
+of the elements you want to access in the data arrays (vertex, normal,
+etc).&nbsp; These indicies can be in any order, and even repeat. <i><tt>type</tt></i>&nbsp;
+is the data type of the <tt>indicies</tt> array, and can only be: <font size=-1>GL_UNSIGNED_INT,
+GL_UNSIGNED_SHORT or GL_UNSIGNED_BYTE</font>.&nbsp; <i><tt>count</tt></i>
+is the length of the <tt>indicies</tt>&nbsp; array.&nbsp; This gives you
+the flexability of <tt>glArrayElement(<font size=-2>...</font>)</tt> with
+as much or greater efficiency than <tt>glDrawArrays(<font size=-2>...</font>)</tt>,
+with only the overhead of having to know how many indicies you want to
+use ahead of time, and storing them in an array. <b>(Hawkins, and Astle
+332)</b>
+<p><tt><u>void glDrawRangeElements(GLenum mode, GLuint start, GLuint end,
+GLsizei count,</u></tt>
+<br><tt><u>GLenum type, const GLvoid *indicies)</u>;</tt>&nbsp; does everything
+that <tt>glDrawElements(<font size=-2>...</font>)</tt> does, but it also
+adds <i><tt>start</tt></i> and <i><tt>end</tt></i> variables which tell
+OpenGL which parts of the data arrays to consider.&nbsp; This can provide
+even greater efficiency by allowing the computer to load only the part
+of the array you need into memory ahead of time.&nbsp; However this function
+is not available in implementations of OpenGL before version 1.2. <b>(Hawkins,
+and Astle 332, 333)</b>
+<p>Vertex Buffer Objects are a platform specific extention of OpenGL's
+Vertex Arrays, which stores the data in the high proformance memory of
+the computer's graphics card, for an even greater efficiency boost.&nbsp;
+However, because it's fairly new, not all graphics cards support it <b>(Frazee
+web).</b>
+<p><b><u>Picking in OpenGL</u>:</b>
+<br>Picking is an extention of general selection in OpenGL where the mouse
+is used to select certain objects on the screen <b>(Shreiner et al 560).</b>&nbsp;
+Picking in OpenGL is usually done by calling a function which does the
+following:
+<ol>
+<li>
+Specify the array you wish to use to store the 'hit list' using <tt><nobr>void
+glSelectBuffer(GLsizei size, GLuint *buffer)</nobr></tt>.</li>
+
+<li>
+Enter selection mode with a call to glRenderMode(GL_SELECT).</li>
+
+<li>
+Initialize OpenGL's internal 'name stack' array by calling void glInitNames(void).
+<b>(Shreiner
+et al 553).</b></li>
+
+<li>
+Setup the projection matrix by calling <tt>void gluPickMatrix(GLdouble
+x, GLdouble y, GLdouble width,</tt></li>
+
+<br><tt>GLdouble height, GLint&nbsp; viewport[4]);</tt> followed by a call
+or a matrix setting function like <tt><nobr>void gluPerspective(GLdouble
+fovy, GLdouble aspect, GLdouble near, GLdouble far);</nobr></tt> or <tt><nobr>void
+glOrtho2D(GLdouble left, GLdouble right, GLdouble bottom, GLdouble top);</nobr></tt>
+<br>A typical setup might be:
+<br><tt>&nbsp;&nbsp; glMatrixMode(GL_PROJECTION);</tt>
+<br><tt>&nbsp;&nbsp; glPushMatrix();</tt>
+<br><tt>&nbsp;&nbsp; glLoadIdentity();</tt>
+<br><tt>&nbsp;&nbsp; gluPickMatrix(x, viewport[3]-y, 5.0, 5.0, viewport);</tt>
+<br><tt>&nbsp;&nbsp; gluPerspective(45, AspectRatio, NearPlane, FarPlane);
+</tt><b>(Shreiner
+et al 561,&nbsp; 130, 132)</b>
+<li>
+Before you draw each object on the screen issue a 'name' using <tt><nobr>void
+glLoadName(GLuint name)</nobr></tt>, or <tt><nobr>void glPushName(GLuint
+name)</nobr> ... <nobr>void glPopName(void)</nobr></tt>.&nbsp; <b>(Shreiner
+et al 553, 555, 556)</b></li>
+
+<br><font face="Arial Narrow">[Experience has shown that a&nbsp; single
+call to glInitNames() followed by successive glLoadName(counter), object
+drawing, then glPopName() tend to work best.]</font>
+<li>
+Return to normal rendering mode and get the number of hits with the command:</li>
+
+<br><tt>int num = glRenderMode(GL_RENDER);</tt>
+<li>
+Restore the previous projection matrix (e.g. <tt>glPopMatrix()</tt>).&nbsp;
+Now all of the 'names' of the objects we clicked on should be stored in
+the 'hit list' and <tt>num</tt> tells us how many there are.&nbsp; <b>(DigiBen
+web)</b></li>
+
+<li>
+Finally, process the data.&nbsp; Each record in the his list consists of
+the following:</li>
+
+<ol>
+<li>
+The number of names on the stack when the user clicked</li>
+
+<li>
+minimum Z value of selection</li>
+
+<li>
+maximum Z value of selection</li>
+
+<li>
+The contents of the name stack at the time of the hit, bottommost element
+first.&nbsp; <b>(Shreiner et al 556)</b></li>
+</ol>
+Clearly, this suggests a linear loop where you from 0 to <tt>num</tt> comparing
+the Z values of each object, and then return the 'name' of the element
+with the smallest Z (closest to the 'eye').</ol>
+
+</body>
+</html>

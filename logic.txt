@@ -1,0 +1,434 @@
+LIST OF LOGICAL FALLACIES
+------------------------
+
+Logical Fallaces are divided into 2 catagories.
+(1) Formal Fallacies -- these are ones that can clearly be seen when the 
+    argument is put into formal symbolic format.
+
+(2) Informal Fallacies -- "Informal" fallacies are called 
+    so because even though an argument containing them can be 
+    put into proper symbolic form, the information 
+    contained in the 'symbols' themsleves would still make 
+    the argument invalid.  A 'formal' inspection of only the 
+    structure of the argument would not reveal any flaw.  
+    Therefore they are called "Informal Fallacies"
+
+
+There is only 1 'formal fallacy' I feel is important enough
+to go over here -- improper use of "IF ... THEN ..." statement.
+
+Let's say you have "If x, then y."  where x & y are 2 events, of which'
+it is being alleged that x always proceds y or causes y to happen.
+
+
+Many people, including many preachers, assume that if you have a 
+statement like "IF x, then y"  it is ok to also say "If y, then x" 
+-- THIS IS NOT TRUE!!!!
+
+"IF y, then x" is called the 'converse' and the 'converse' is 
+not guarenteed to be true if there is any other way in the uinverse 
+of ever getting y.
+
+
+For example -- suppose you and I made a covenant to pray for 
+Isreal every Thrusday night.  Now suppose that we are prayning 
+for Isreal.  Doe that mean that it MUST be Thursday night?
+
+NO.  The covenant requires that we pray for Isreal every Thrusday,
+but, it does not forbid us to pray other nights also.  We may decide 
+to pray more, and therefore, just because we are praying together 
+for Isreal does NOT prove it is Thursday.
+
+Now there is a form of 'backwards logic' that does apply to these 
+kinds of statements, and it is called that "Contraposative."
+
+When we have "IF x, then y" the Constraposative is:
+
+	"IF not y, then not x"
+
+
+This works because as long as the origional 'conditional' 
+"IF x, then y" is absolute, then if y has not happened, 
+we can safely conclude that x did not happen -- otherwise 
+the origional statement would be false - but we are assuming 
+it is true.
+
+A WORD OF WARNING:  Note I threw the word 'absolute' in there. 
+This kind of logic was started all the way back w/ Aristotle 
+in Greece, and is intended for theoretical statements more 
+than real world ones.  Going back to our prayer example, 
+real people may get lazy one week and not pray together, 
+or a storm or earthquake may keep them from praying together.
+In these cases the origional statement 'IF x, then y' is 
+sort of "mostly true" and we can't depend on the contraposative.
+Now days we have computer logic where a statement is given a 
+"precentage of truth" 0 = false, 1=true, .5 = half true, etc.
+I won't be covering that here.
+
+
+ALSO NOTE that (of course) somethings do go both ways. 
+These are called "BiConditoinals." You hear them said as:
+"Y if and only if x"
+"x is both necessary and sufficient for y"
+"If x then y, AND If y then x"  etc.
+
+To know for sure that a statement is a biconditional 
+(goes both ways) you must actually prove it both ways, 
+or at least show that there is no possible alternate 
+way to arrive at Y than for X to be true [and watch out 
+for "Appeal to Ignorance" - number (10) below]
+
+In a Biblical sence this means actually finding other 
+verses, either in the same context, or some other 
+part of the Bible that prove that the statement 
+does indeed go both ways.
+
+Remember this statement:  "In many ways, Logic is 
+really the art of making no assumptoins at all."
+
+
+As an example of all this, I actually had a Pastor 
+who tried to use 
+
+John 14:23
+Jesus answered and said unto him, If a man love me, 
+he will keep my words: and my Father will love him, 
+and we will come unto him, and make our abode with him.
+
+to say that if you're in sin, God doesn't love you!
+
+Apparently he wasn't thinking of John 3:16 when he said that. 
+For God so loved the world, that he gave his only begotten Son, 
+that whosoever believeth in him should not perish, 
+but have everlasting life.
+
+
+Now I would say that in John 14:23 one of the key words is "abode." 
+If we live in sin, we make it impossible for the love of God 
+to "Abide" with us.  Sinners and hypocrites may have moments 
+of comming into contact w/ God's love, but according to the 
+contraposative of John 14:23 if we aren't living experiancing 
+God's love, one reason may be that we're not keeping Jesus's 
+Words.
+
+I know this may be a lot to asorb, but think about it 
+and, I believe it will become clear.
+
+
+
+Here is the list of "Informal Fallacies" I promised 
+you.  They are perhaps even more important than 
+most "Formal Fallacies" because they're used more often.
+
+
+
+List of "Informal Fallacies" from chapter 3 of 
+---------------------------------------------------
+"A CONCISE INTRODUCTION TO LOGIC" 
+by Patrick J. Hurley, (c) 2000 Wadsworth, a division of Thomas Learning
+Stamford CT, USA
+
+1)  Appeal to Force:  "If you don't do what I want, I'll hurt you
+or someone you care about."  This one is simple enough - it's the 
+basic idea behind terrorism.
+
+2)  Appeal to Pity.
+
+There is a funny exampe in my book: "Taxpayer to Judge:
+Your Honor, I admit that I decalaired 13 children on my 
+tax return even though I only have 2.  But if you find 
+me guilty, my reputation will be ruined, I'll lose my job,
+my wife won't be able to have the operation she desperately 
+needs, and my children will starve.  Surely I am not guilty."
+
+"Special circumstances" regarding the motivations of a crime, 
+or what effect certain types of punnishment will have may be
+revelant in the sentencing phase -- but they are NOT revelant 
+to guilt or innocence at all.
+
+
+3)  Appeal to the People - comes in 3 brands.
+
+  A) Bandwagoning:  90% of other americans do this so you should too.
+
+  B) Appeal to Vanity:  If you do _____ you'll be admired/respected/etc
+                        just like (some famous person) who does _____.
+
+  C) Appeal to Snobbery:  If you buy product X, you will have proven you're
+                          better than all the people who can't aford one.
+
+
+4)  Argument against the person
+
+  A) Ad Homien Abusive (To the man)
+     example:  Jon Doe wants to legalize marajuana.  But Jon Doe is a 
+     looser w/ a criminal record, who cannot hold a steady job.
+
+     Mr Jon Doe's criminal record & his employment status have nothing 
+     to do w/ his arguments!  If you want to disprove his argument,
+     you should attack what he's saying - not attack him personally.
+     Perhaps stating how many crimes are linked to marajuana use 
+     would be relevant - but attacking him a criminalistic is not 
+     revalant - really not even if his crimes were the result of 
+     marajuana use -- because  you must prove that marajuana is 
+     bad in general - not just prove it is bad for him. 
+     (Although from a biast point of view, proving that your 
+     debating partner has himself fallen pray to the dangers 
+     of marajuana that you're describing would go a long way 
+     to persuade the crowd.)
+
+  B) Ad homien Circumstancial:
+     example:  Suppose I'm dabating whether or not ciggerete smoke 
+     is bad for you, and I say "Well, my opponent is just a supermodel
+     hired by the ciggerete industry to promote their product.  Of couse 
+     she is going to say that smoking is good for you."
+
+     Whether my opponent is saying something just because he/she is paid 
+     to say it, or if they are sincere is irrelevant...  The only thing 
+     that matters is if what they say just happens to be true.
+
+     Although my silly example brings up another good point.  These things
+     are called "fallacies" because they cannot be used to PROVE that 
+     a conclusion is true.  A speaker may be correct even though he/she 
+     uses a bad argument -- but just hasn't 'logically proven' the point.
+     This reduces the argument's ability to convince people who do not 
+     already believe it.
+
+  C) tu  quoque ("you too") -- one person makes the other look like a hypocrite
+     example:  a child says to his/her father "How can you possibly say it's 
+     wrong for me to use drugs?  You admited you did it yourself when you were
+     my age!!!!"
+
+     Again, the parent's personal history has nothing to do w/ the absolute 
+     truth as to whether drugs are good or bad.  However, it is obvious that 
+     this can "blur" the logic of your listeners if you have been hypocrital 
+     on a given subject in the past.
+
+
+5) Accident:  A general rule is applied to a special case it was not meant 
+   to cover.
+
+     Here's a famous example attributed to Socrates:
+         It is right to return property to whoever owns it.  Therefore you 
+         should give your friend back his bow and arrow even though you know 
+         he's quite depressed and wants to use them to commit suicide.
+
+
+6) "Staw Man" or "Scare Crow Argument"
+   One arguer distorts the case that someone else is trying to make, then 
+   disproves the distorted version, and claims to have demolished his 
+   opponent's entire arguemnt.
+
+    example:  Creationism is just a loosely vailed religous doctrine, 
+    therefore under the seperation of church and state, it has no 
+    place in the American classroom.
+
+    There is more to creationism than just religion, including a lot 
+    of scientific evidence, controvercial as it may be.  Also, when 
+    Thomas Jefferson wrote about a "wall of separation between 
+    church and state" to the Danberry Baptists, he mean that congress 
+    cannot control religion or name a national church, not that 
+    the government MUST control or exclude religion in the name of 
+    the separation of church and state.  In fact, when Thomas Jefferson
+    was president, he acted as superindentent of the Washington DC 
+    public schools and required Bible reading.
+
+   This also gets into "Suppression of evideance" (#18)
+
+
+7) Missing the point.  Evideance is provided that supports one conclusion, 
+   but then another conclusion (usually more extreme) is offered instead.
+
+   Book example:  "Abuse of the welfare system is ramppant.  Our only 
+   alternative is to abolish the system altogether."
+
+   Just because the system has flaws does not necessarily mean that we 
+   must abolish it.  A logical conclusion might be "So me must find 
+   some way to fix it."
+
+
+8) Red Herring:  Argument contains evideance that has nothing to do 
+   with what is trying to be proved & by doing so, the arguer 'leads 
+   the audience off track' long enough to confuse them about what 
+   is/is not relevant and then makes an unjustified conclusion
+
+9) Appeal to Unqualified authority.  Some creationists do this w/out 
+realizing it sometimes.  They'll quote one 'expert' on evolution
+when he expressed doubt about his area of speciality, and then by 
+having quoted this one doubt they think they've disproven that 
+entire field of speciality.  Remember, in a scientific debate, 
+only the facts matter, not the opininos of man.  Also, just 
+because one 'expert' says something doesn't make it true 
+to begin with.
+
+
+10)  Appeal to ignorance:  This is actually the famous atheist 
+argument.  "There is no evideance whatsoever that God exists.  
+Therefore, he does not."  ---besides the fact there are tons 
+of evideance--- even if there was no evideance, at best all you 
+could say is "it's unproven" -- you can't conclude anything at all 
+based on NO EVIDEANCE.
+
+However -- I should point out that there is one exception to 
+this rule -- and that is in the court room here in America 
+and many other nations.  Our laws say everyone is "Innocient 
+unitl proven guilty" -- so if a lawyer says at the end of a 
+trial -- "There has been no real evideance at all provided 
+which shows that my client is guilty, therefore, he must 
+be found innocient" --- there is no flaw here.
+
+
+11)  Hasty Generalization -- speaker "jumps to a conclusion" 
+when there is not enough evideance yet.
+
+E.g.  Jon Doe's ford got a bad feul pump after only 3 weeks.
+Mrs Jakes ford got a bad transmission after only 1 month.
+Therefore all fords are bad cars.
+
+Obviously only 2 cars is not a large enough sample to jugde 
+all fords by.
+
+12)  False cause -- a conclusion is drawn that an event, or 
+group of events are caused by something unrelated.
+E.g.  I have worn a blue suit to every successful business
+meeting I've had.  So obviously it's the blue suits that 
+make me a good businessman.
+
+13)  Slippery Slope - happens w/ an arguemnt of the form:
+
+     A leads to B.
+     B leads to C.
+     C leads to D.
+     D leads to E.
+     -------------
+     Therefore we should not do A because E will 
+     inevitabely result.
+
+     If the chain of events A->D cannot be proven 
+     to always follow eachother, then you cannnot 'prove'
+     that E will be the result.
+
+14)  Weak analogy -- argument depends on analogy that doesn't hold up.
+E.g.  "My car is red and gets bad gas milage.  Jack's car is red, 
+so it too must get bad gas milage.
+
+
+15)  Begging the Question.  This happens anytime an arguer creates 
+the illusion that inadequate premises are enough to prove a conclusion. 
+This can be in the form of going around in circles (circular reasoning) 
+or just leaving out key information.  The argument is said to "Beg the 
+question"  "How do you know X" where X is some key point needed to prove 
+the conclusion.
+
+Text book example:  "Murder is morally wrong.  This being the case, 
+it follows that abortion is morally wrong."
+[It begs the question  "How do you know abortion is murder?"
+You must first insert evideance for this before it can be 
+a valid argument.]
+
+Here's an example of circular reasoning:  Mercedes Bens are the best 
+cars, and that's why everyone's going out to buy one.  You should 
+buy a Mercedes Bens too because they're the best cars.
+[It begs the question  "How do you know Mercedes Bens are the best 
+cars to begin with?"]
+
+
+16)  Complex Question.  This is a cute one.  It happens when more than 
+one question is rolled into one in an attempt to trap the answerer. 
+The classic example is actually:
+
+    "Have you stopped cheating on your wife yet?"
+
+If you say "No" that means you're still doing it.  If you say "Yes" 
+that means you admit to having done it in the past.
+
+17)  False dicotomy.  The speaker asserts that there are only 2 possabilities
+when in fact there are more.
+Example:  Woman says to boyfriend:  Either you marry me right now, or we're 
+finished!!!  --- the statement overlooks any possabilities of continued 
+dating, or an engagement peroid - or anything else for that matter.
+
+
+18)  Suppression of Evideance.  The arguer ignores or intentionally hides 
+stronger evideance that would point to a conclusion other than he/she wants 
+to make.
+
+I was once reading a book by an atheist in which he said "If you landed on 
+an alien planet and saw structures like walls and houses you would 
+immediately assume they were constructed by intellegent beings.  On the 
+other hand if you saw creatures simular to cats and dogs and trees you 
+would assume they were natural and not designed by intellegent beings. 
+Therefore we can assume natural organisms were not designed by an 
+intelegent God."
+
+-- But he 'conviently forgets' that he was in the middle of a debate 
+over whenter natural organisms were designed by an intelegent God or not 
+to begin with.  So he can't use the 'fact' that they're 'not designed' 
+until after he's already proven his conclusion.  This could also be considered 
+circular reasoning and begging the question.
+
+
+19)  Equivocation.  This logical error happens when a word that has 2 or more 
+meanings in English (or any natural human language) is used in different ways 
+in the same arguement.
+
+Book example:  "Some triangles are obtuse.  Anything that is obtuse is ignorant. 
+Therefore some triangles are ignorant."
+
+Clearly triangles are not ignorant or educated, and the word "obtuse" is being 
+used w/ double  meannig there.
+
+
+20)  Amphiboly.  This happens when a premise is grammatically misinterpeted.
+Example:  Professor Green said he's gonna have a lecture on heart failure 
+in the NPB auditorium.  Gee, I didn't know that many heart failures happened 
+in the NPB auditorium.
+
+Clearly the professor meant the lecture would be in the NPB auditorium, not that 
+he was going to lecture on heart failures that had happened there in the past.
+
+This error tends to happen when speakers are quoting experts from some other 
+field of science, and they don't entirely understand the "high foloutant" terms 
+the other scientist used.
+
+
+21)  Improper Composition.  This happens when parts of something are erroneously 
+applied to the whole.
+Book example: "Maria likes anchovies.  She also likes chocolate ice cream.
+Therefore she would like chocolate ice cream w/ anchovies."
+
+Note, there is such a thing as 'proper' composition where the 'whole really is 
+the sum of it's parts' -- but you just have to be careful not to assume that 
+is always the case.
+
+e.g. "Every atom in this piece of chalk has mass, therefore the piece of chalk 
+as a whole must have mass."
+
+22)  Improper Division.  This happens when an attribute of the whole is improperly 
+applied to it's parts.
+Book example:  'Salt is not poisonous.  Therefore the elements Sodium & chlorine 
+which make up salt must not be poisonous.'  Actually both sodium & chlorine are 
+poisonous, but when they go through a chemical reaction to make salt their 
+properties change.
+
+Again, there are cases of 'proper' division.
+E.g. "This piece of chalk has mass, at least some of the atoms inside it 
+must have mass."  [Actually they all have mass, but we need more info to 
+prove that 'massless atoms' do not exist.]
+
+
+Here's one my book forgot:
+
+[23] Non Squoitr -- "Does not follow."  A classic example of this one is 
+"We cannot possible build a new parking lot because the grass in the 
+stadium has not been cut."  -- obviously there's just no relationship. 
+This error probably happens most w/ a very long argument where people 
+are apt to lose track of details.  It also may happen if the speaker 
+is not an expert on what he is lecturing on.
+
+Numbers 6:24-6
+24  The LORD bless thee, and keep thee:
+25  The LORD make his face shine upon thee, and be gracious unto thee:
+26  The LORD lift up his countenance upon thee, and give thee peace.
+
+William Deich

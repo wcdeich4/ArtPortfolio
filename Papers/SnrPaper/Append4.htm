@@ -1,0 +1,119 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="Author" content="William Charles Deich IV">
+   <meta name="GENERATOR" content="Mozilla/4.7 [en]C-CCK-MCD EBM-Compaq1  (WinNT; U) [Netscape]">
+   <title>Appendix 4:  3D Graphics Math</title>
+</head>
+<body>
+
+<center><font face="Monotype Corsiva"><font size=+4>Appendix 4:</font></font>
+<br><font face="Monotype Corsiva"><font size=+4>3D Graphics Mathematics</font></font></center>
+
+<p><b><font size=+2><u>3D Perspective</u>:</font></b>
+<br><img SRC="PIC/SIMTRI.gif" BORDER=0 height=206 width=306 align=LEFT>Suppose
+that you're some distance (d) up on the Z axis looking down.&nbsp; How
+would things look to you at least compared to the X-Y plane????&nbsp; Well
+let's say there's some point (p) off to one side of you.&nbsp; The point
+p has the coordinates (X,0,Z).&nbsp; But following "line of sight" it would
+appear to be somewhat farther out on the X-axis than it really is.&nbsp;
+In the picture it will appear to be at the point p* which has the coordinates
+(Xs,0,0).&nbsp; But how do we make an exact calculation of this?
+<p>The easiest way is to use similar triangles.&nbsp; The triangle&nbsp;
+from p* up to d on the Z-axis down to the origin (O) shares the top angle
+( "<img SRC="PIC/Alpha.gif" height=7 width=11>" in the picture) with the small
+triangle from p up to d and then back down to z.&nbsp; They are also both
+right triangles, and since the 3 angles of a triangle must always add up
+180 (at least in flat Euclidean space) the third angle must be equal also.&nbsp;
+Therefore&nbsp;<img SRC="PIC/angle.gif" height=10 width=8>p*dO is similar to&nbsp;<img SRC="PIC/angle.gif" height=10 width=8>pdz.&nbsp;
+Therefore their sides must be proportional.&nbsp; We can form a proportion
+between any 2 like sides of the the triangles.&nbsp; The length of the
+bottom of the larger triangle is Xs while the length of the bottom of the
+smaller triangle is just x.&nbsp; The "height" of the bigger triangle is
+"d" (the distance to the eye of the observer) while the "height" of the
+smaller triangle is <nobr>d - z</nobr>.
+<p>Therefore Xs / d&nbsp; =&nbsp; x/(d-z)&nbsp;&nbsp; OR&nbsp; Xs = x*d
+/ (d - z).
+<br>By a similar argument&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+Ys = y*d / (d - z).
+<br><b>(Mortenson&nbsp; 512, 513).</b>
+<br>&nbsp;
+<p><img SRC="PIC/GenProj.gif" height=94 width=273>
+<br>Using parametric equations, it can be shown that generic perspective
+equations for the 'line of sight' between an arbitrarily placed <b>eye</b>,
+and an arbitrary <b>point</b> intersecting with the screen are:
+<p><img SRC="PIC/Xproj.gif" height=46 width=253>
+<br><img SRC="PIC/Yproj.gif" height=46 width=249>
+<br>&nbsp;
+<p>These equations can be written in matrix form as:
+<br><img SRC="PIC/PerspMat.gif" height=86 width=318>
+<p>When this matrix is multiplied by a vector of the form (x, y, z, 1)
+you get a new vector of the form (x', y', z', h).
+<br>Xs = x' / h
+<br>Ys = y' / h
+<br><b>(Hearn and Baker&nbsp; 368, 369, 374).</b>
+<p>In OpenGL, you can simply specify the eye position with the command:
+<br>void gluLookAT(eyeX, eyeY, eyeZ,&nbsp; centerX, centerY, centerZ,&nbsp;
+upX, upY, upZ) <b>(Shreiner et al&nbsp; 123).</b>
+<br>&nbsp;
+<p><b><font size=+2><u>3D Transforms</u>:</font></b>
+<br>The three basic types of transforms are:&nbsp; <b>(A) </b>Rotations,
+<b>(B)</b>
+Translations and <b>(C)</b> Scales.
+<p><b><u>(A) Rotation</u></b>
+<br>From Calculus 2, you may remember equations for rotating around the
+Z-Axis like:
+<br><img SRC="PIC/Calc2Rot.gif" height=30 width=153> <b>(Larson et al&nbsp;
+659).</b>
+<p>In Linear Algebra books you may find a matrix equation for this like:
+<br><img SRC="PIC/LAlgXY.gif" height=72 width=208>&nbsp; <b>(Leon&nbsp; 207).</b>
+<p>The matrices for rotating around the Z-Axis, Y-Axis, X-Axis are:
+<br><img SRC="PIC/XYMAT.gif" height=67 width=125>,&nbsp;<img SRC="PIC/XZMAT.gif" height=67 width=129>,&nbsp;<img SRC="PIC/YZMAT.gif" height=67 width=124><b>(Shreiner
+et al&nbsp; 701).</b>
+<p><font size=-1>Note:&nbsp; The reason that the Y-Axis rotation matrix&nbsp;
+has a negative sign on a different sin B is because it's customary to rotate
+in the direction of the "right hand rule."&nbsp; Imagine putting you right
+thumb along Y-Axis pointing in the positive direction.&nbsp; Now curl your
+fingers toward the palm of your hand.&nbsp; The direction your fingers
+go in is the direction of the rotation.</font>
+<p><u>The following is the method OpenGL uses to achieve rotation around
+any arbitrary axis</u>:
+<p>Let v = (x, y, z)T&nbsp;&nbsp; <font size=-1>(axis of rotation)</font>
+<br>Let u = v / ||v|| = (x', y', z')T
+<p><b>S</b> =&nbsp;<img SRC="PIC/SMAT.gif" height=71 width=108>
+<p><b>M</b> = uuT + (cos angle) ( Id - uuT) + (sin angle)*S
+<p><b>R</b> =&nbsp;<img SRC="PIC/mMAT.gif" height=93 width=98> <b>(Shreiner
+et al&nbsp; 701).</b>
+<br>where Id is the identity matrix.
+<br>&nbsp;
+<p><b><u>(B)&nbsp; Translation</u></b>
+<br>To "Translate" a point means to move it's X,Y,Z coordinates.&nbsp;
+Now the basics of computer graphics&nbsp; is to go from 3D coordinates
+(X,Y,Z) down to 2D coordinates (X,Y) on the screen, yet <b>believe it or
+not</b>, there is actually a reason to go up to <nobr>4 Dimensional </nobr>matrices.&nbsp;
+This is because if you multiply a 4X4 matrix by a 4X1 vector:
+<br><img SRC="PIC/TransXYZ.gif" height=92 width=137>
+<p>Then TX will be added to X, TY will be added to Y and TZ will be added
+to Z.&nbsp; This way you can "translate" or move around your points while
+doing your matrix multiplication <b>(Mortenson&nbsp; 367,368).</b>
+<br>&nbsp;
+<p><b><u>(C) Scale</u></b>
+<br>To "Scale" a point is to "stretch" it out by multiplying it's X,Y,Z
+coordinates by scalars.&nbsp; This can be achieved by placing scalars on
+instead of 1's on the diagonal of an identity matrix:
+<br><img SRC="PIC/ScaleXYZ.gif" height=92 width=160><b>(Mortenson&nbsp; 367,368).</b>
+<p><u>OpenGL note</u>:&nbsp; the functions glRotate*(), glTranslate*(),
+glScale*() and glMultiplyMatri*() generate a new matrix, and multiply it
+to the <b><i>left</i></b> of the current matrix <b>(Shreiner et al&nbsp;
+109, 110, 114).</b>&nbsp; This is somewhat un-intuitive, because if you
+call several several matrix transform functions one after another, it's
+actually the effect of the
+<i>last</i> one which gets applied to the coordinates
+<i>first</i>!
+These simple matrix transforms and perspective equations form the basis
+of my Model Maker programs for the <a href="MODEL85.zip">TI-85</a> and
+<a href="MODEL86.zip">TI-86</a>
+calculators.
+</body>
+</html>

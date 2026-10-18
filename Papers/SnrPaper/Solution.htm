@@ -1,0 +1,231 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="Author" content="William Charles Deich IV">
+   <meta name="GENERATOR" content="Mozilla/4.7 [en]C-CCK-MCD EBM-Compaq1  (WinNT; U) [Netscape]">
+   <title>Solution</title>
+</head>
+<body>
+
+<center><font face="Monotype Corsiva"><font size=+4>Solution</font></font></center>
+
+<p><u>The solution to this project come in the following steps</u>
+<ol>
+<li>
+Integrating previous projects</li>
+
+<li>
+Adapting to the Windows SDK environment</li>
+
+<li>
+Creating a Viable Mesh object</li>
+
+<li>
+Writing shape generator functions</li>
+
+<li>
+Creating Transformation Dialogs</li>
+
+<li>
+Implementing File IO</li>
+
+<li>
+Creating Screen Buttons</li>
+
+<li>
+Creating the <nobr>Material GUI</nobr></li>
+
+<li>
+Creating Screen Manipulators for Deformation.</li>
+</ol>
+<b><u>Integrating previous projects</u></b>
+<br>The starting point for this project was Model Maker 0.11beta, which
+is a simple program this author wrote at home for practice, and was itself
+extended from his final project for CAP4730.&nbsp; Model Maker 0.11beta
+had two major limitations:&nbsp; <b>(a)</b> it was a GLUT program without
+any drop down menus, and <b>(b)</b> it stored redundant vertex data.&nbsp;
+"Redundant vertex data" means that a copy of the x,y,z coordinates for
+each vertex were stored independently <i>for each triangle</i>.&nbsp; Besides
+the wasteful memory allocation, this meant that if you gave the user the
+ability to move the triangles in 3D space, it would simply pull right off
+the surface of the object leaving a hole behind; clearly this is not what
+is usually desired.&nbsp; Code from Model <nobr>Maker 0.11</nobr> and other
+projects had to be reworked for this senior project, especially to integrate
+with MS Windows.&nbsp; Code was also adapted from numerical analysis projects
+this author wrote for handling matrix * vector multiplication and inverse
+matrix computation.&nbsp; The result of this was Model Maker 1.0 created
+in independent study last semester.&nbsp; The primary accomplishments of
+Model <nobr>Maker 1.0</nobr> were adaptation to the Windows SDK environment,
+creation of a mesh class, and matrix transformations.
+<p><b><u>Adapting to the Windows SDK environment</u></b>
+<br>Microsoft Windows was chosen as the platform for this project since
+available cross platform environments did not have adequate support for
+menus or dialog boxes, both essential for the user interface.&nbsp; It
+was decided to write this project using the Windows Standard Development
+Kit (SDK) rather than build on top of SDK with the Microsoft Foundation
+Classes (MFC) because the MFC code can be nearly impossible to modify by
+hand.&nbsp; Also, MFC would have limited the program's ability to be ported
+to any other platforms.&nbsp; Please see <i>Literature Search</i> for more
+details on the differences between text based coding, and windows coding.
+<p>Tutorials on <a href="http://nehe.gamedev.net/">http://nehe.gamedev.net/</a>&nbsp;
+provided a basic template for how to create a Windows SDK program which
+also works with OpenGL <b>(Molofee and Echols).</b>&nbsp; <u>Programming
+Windows</u> by Charles Petzold also offered an abundance of knowledge about
+Windows code in general.
+<p>Like most OpenGL programs, this project also has a <tt>void DrawScene(void)</tt>
+function.&nbsp; The main loop works by constantly checking if a message
+is waiting; if one is, then it is dispatched to the WinProc function, otherwise
+<tt>DrawScene</tt>
+is called.&nbsp; (See <a href="Append1.htm">Appendix 1</a> for a flow chart.)&nbsp;
+DrawScene renders the OpenGL scene, and calls <tt>SwapBuffers(hDC)</tt>
+to send the new version of the scene to the graphics card.&nbsp; Due to
+the constraints of Windows programming, and OpenGL, both the <tt>WinProc</tt>
+and <tt>DrawScene functions</tt> have to interact with the program state,
+but cannot call each other.&nbsp; Unfortunately, this requires a certain
+number of global variables.&nbsp; The main global variables in this program
+are array linear lists of objects which are shared by the entire program,
+such as ModelList, which contains all of the mesh objects, MaterialList,
+which contains all of the OBJ materials, and ImageBank which stores all
+of the images.
+<p><b><u>Creating a Viable Mesh object</u></b>
+<br>The advisor Dr. Lok suggested OpenGL's Vertex Arrays to eliminate the
+redundant data in Model Maker 0.11beta, and increase speed.&nbsp; <a href="http://nehe.gamedev.net/">http://nehe.gamedev.net/</a>
+provided an excellent tutorial on Vertex Arrays and a graphics card extenuation
+called Vertex Buffer Objects <b>(Frazee web)</b> which became a starting
+point for the <tt>CMesh</tt> object of this program.&nbsp; The <tt>CMesh</tt>
+object developed for Model Maker 1.0 stores data in arrays, and polygon
+face objects stored the index of the appropriate element of those arrays.&nbsp;
+Each <tt>CMesh</tt> object contains linked lists of various kinds of face
+or edge objects.&nbsp; At first there were arrays for mesh <i>vertices</i>,
+<i>color</i>,
+and
+<i>normals</i>, but <i>texture coordinates</i> were stored in the polygon
+face objects themselves based on the idea that if two adjacent faces on
+the same mesh were textured with different images, then the texture coordinates
+would not be the same.
+<p><img SRC="PIC/Cube.gif" height=230 width=205 align=LEFT>However, geometric
+shapes such as this textured cube with normals added in red, green or blue,
+and texture coordinates added in gray led this author to a painful conclusion:
+<i>for
+generic mesh capabilities, only the vertices can be assumed to be shared
+between adjacent faces</i>.&nbsp; To support this, and <i>all</i> data
+were moved into arrays, and the polygon face objects were left with mainly
+index variables; clearly these indices can be shared, or not shared as
+needed.
+<p>For increased efficiency in OpenGL, Triangle and Quadrilateral objects
+were developed to supplement the generic polygon object.&nbsp; The <tt>CMesh</tt>
+object also supports lines and dots although these are not currently utilized.&nbsp;
+For polygon manipulation purposes, <tt>EdgeSelector</tt> and <tt>VertexSelector</tt>
+objects were added.&nbsp; <tt>EdgeSelectors</tt> are displayed as thick
+lines, and <tt>VertexSelectors</tt> are displayed as triangular solids.&nbsp;
+The user must make a menu selection for either of these to be displayed.
+<p><b><u>Writing shape generator functions</u></b>
+<br>C++ functions were written to create square, circle, cube, pyramid,
+cone, cylinder and sphere geometric primitives for Model <nobr>Maker 1.0</nobr>.&nbsp;
+These were based on the code from Model Maker 0.11beta which was in tern
+based on this author's <a href="MODEL85.zip">TI-85</a> and <a href="MODEL86.zip">TI-86</a>
+programs.&nbsp; While they are based on simple mathematical reasoning,
+they took quite a while to implement due to the new data structures, and
+needed constant updating these data structures changed.&nbsp; The user
+interface was given links to create various shapes under the create option
+of the menu, and screen buttons.
+<p><b><u>Creating Transformation Dialogs</u></b>
+<br>As a model maker program, this program must not only display mesh objects
+with various types of transformations (rotates, scales and translates),
+but must actually alter the underlying vertices, so that when these models
+are saved to files and then read in by other programs, the transforms will
+be remembered.&nbsp; Clearly this requires some kind of interface so that
+the user can specify the desired transformations.&nbsp; These were provided
+by Windows Dialog Boxes based on the tutorials in <u>Windows Programming</u>
+by Giannini and Keogh.&nbsp; The code for actually modifying the mesh objects
+was extended from matrix transformation code this author wrote in CAP4730.&nbsp;
+Links to the transformation dialogs were provided through the drop down
+menu, and later through the addition of screen buttons.
+<p><b><u>Implementing File IO</u></b>
+<br>The OBJ format was chosen for file IO in this project.&nbsp; However,
+its documentation online can be confusing, and contradictory.&nbsp; For
+example, the material properties includes an illum variable; one web source
+says it can only have two values <b>(Microsoft&nbsp; web)</b>, but but
+the program Maya has at least four illum settings.&nbsp; Please see <i>Literature
+Search</i> for details of the OBJ format.&nbsp; Storing all of the mesh
+data in arrays also had the benefit of making the <tt>CMesh</tt> object
+more compatible with the OBJ file IO.&nbsp; Eventually read in, and save
+out functions were created which could handle a reasonably large subset
+of all possible OBJ files, and were successfully tested by reading in OBJ
+files created in Maya, and having Maya read in OBJ files from this program.&nbsp;
+The program was given Open, Save ALL and Save Selected options under its
+File menu.&nbsp; The Open option simply reads in an .obj file with its
+associated .mtl file.&nbsp; Save ALL saves the entire scene to a .obj file
+with an associated .mtl file; Save Selected only saves the selected mesh
+object.&nbsp; The window's main menu was created by hand based on sample
+code from Windows Programming by Charles Petzold, and&nbsp; later modified
+through Visual Studio 6.0.
+<p><b><u>Creating Screen Buttons</u></b>
+<br>Because this program was written in directly in SDK instead of MFC,
+it became hard to add buttons directly to the program.&nbsp; Therefore,
+a <tt>ScreenButton</tt> class was written which displays an image in the
+window, and then can be used to tell if the user has clicked on that image.&nbsp;
+This also has the advantage that the code could be reused in future applications.&nbsp;
+Screen Buttons were added for each of the seven primitive shapes, plus
+the the basic transformations: rotate, translate, scale.&nbsp; This gave
+the program much more of a true <i>graphical</i> user interface.
+<p><img SRC="PIC/GLdialog.gif" BORDER=0 height=220 width=204 align=RIGHT><b><u>Creating
+the <nobr>Material GUI</nobr></u></b>
+<br>Difficulties were encountered with adding a color area to a Windows
+dialog box, and changing its color on demand; therefore, it was decided
+to use OpenGL to create a dialog inside the window to let the user adjust
+the material.&nbsp; This was accomplished by writing one object which created
+the solid color in the background, and contained linked lists of three
+other kinds of objects:&nbsp; <tt>ColorArea</tt>, <tt>TextArea</tt> and
+<tt>ImageArea</tt>.
+<tt>ColorArea</tt>
+was similar to the <tt>ScreenButton</tt> class and contained information
+for the color, size and location of a button, as well a function pointer
+which can be used to call a preset function when the user clicks on the
+object.&nbsp; <tt>TextArea</tt> inherits all of the features of
+<tt>ColorArea</tt>,
+but adds a text message; likewise
+<tt>ImageArea</tt> inherits all of the
+features of <tt>ColorArea</tt> but adds an image object.&nbsp; These were
+used create the user material dialog at right.&nbsp; The dialog&nbsp; has
+<tt>TextArea's</tt>
+for "Ambient Color", "Diffuse Color", "Specular Color", "Emissive Color"
+and "Change Image."&nbsp; When the user clicks on one of the color buttons,
+the program calls a function which uses the standard Windows Color Chooser
+dialog to set that color component for the appropriate object in the material
+list, and the color area next to the button changes.&nbsp; When the user
+clicks "Change Image" it calls a function which uses the Windows Open File
+Dialog to allow the user to choose an image file to import.
+<p><b><u>Creating Screen Manipulators for Deformation</u></b>
+<br>Screen Manipulators are 3D objects on the screen, which the user can
+interact with through the mouse, and which are in turn used to modify the
+mesh objects.&nbsp; A generic <tt>ScreenManipulator</tt> object was created
+which can display itself as three circular 'gimbals' for rotation, three
+lines for translation, or three lines for blocks at the ends for scale.&nbsp;
+No source code was available, but the three display modes of the screen
+manipulator object were designed to resemble the screen manipulators in
+Maya.&nbsp; The basic properties of screen manipulators are the they must
+be selectable by the mouse and must store information which can be used
+to modify mesh objects.&nbsp; This was complicated by the fact the the
+screen manipulators must keep track of the last transform which was applied
+to them, and keep it distinct from the product of all of the past transformations
+which were applied since it was activated.&nbsp; This was achieved by adding
+an array linear list of TransformInfo objects to the <tt>ScreenManipulator</tt>
+object, plus one '<tt>CurrentTransform</tt>' object.&nbsp; Each time the
+user clicks on the screen manipulator object, it sets the current transform,
+and decides whether to push the current transform on to the list, or just
+update the last element on the list.&nbsp; The reason that it cannot simply
+update the last element of the list all of the time is that different types
+of transformations (e.g. rotate vs scale) are incompatible.&nbsp; This
+also has the advantage of allowing the transforms to be applied in the
+order that the user made them; this is critical since transforms are not
+communative.&nbsp; The actual polygon deformation was achieved by having
+the screen manipulator return a 4x4 matrix object representing the current
+transform for each mouse motion.&nbsp; This matrix object is then applied
+to the appropriate vertices for the selected mesh, face, edge or vertex.
+<br>&nbsp;
+<br>&nbsp;
+<br>&nbsp;
+</body>
+</html>

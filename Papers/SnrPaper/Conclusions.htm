@@ -1,0 +1,56 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="Author" content="William Charles Deich IV">
+   <meta name="GENERATOR" content="Mozilla/4.7 [en]C-CCK-MCD EBM-Compaq1  (WinNT; U) [Netscape]">
+   <title>Conclusions</title>
+</head>
+<body text="#000000" bgcolor="#FFFFFF" link="#0000FF" vlink="#FF00FF" alink="#FF0000">
+
+<center><font face="Monotype Corsiva"><font size=+4>Conclusions</font></font></center>
+
+<p>The <i>goal</i> of this project was to create a polygon model maker
+with the following features:&nbsp; primitive shapes, file IO, <nobr>material
+GUI</nobr>, screen manipulators, polygon deformation and polygon extrusion
+using open source and freely available software.&nbsp; All of these, except
+extrusion, were completed in time for this paper.&nbsp; This project has
+given this experimenter a new wealth of knowledge on file IO for computer
+graphics models, windows dialog boxes, texture coordinates, materials and
+lighting, and how to apply mathematical transforms for screen manipulators
+and screen polygon deformation.&nbsp; This project has also given this
+experimenter a wider understanding of programming in general; especially
+the pitfalls of platform specific programming.&nbsp; For example, the Open
+File and Save File dialog boxes are standard dialogs in Window, but they
+can be somewhat unstable; simply changing a single character array to static
+or non-static can effect whether the file dialogs will even open at all.&nbsp;
+Also, because some windows systems use a FAT32 hard drive format (Windows95,98,ME)
+and some use NTFS (WindowsNT,2000,XP), the program may need to be recompiled
+to work properly on a different computer.
+<p>For <i>future work</i>, this experimenter recommends that a cross platform
+package be used, <b>if</b> it can support Open File and Save File dialogs,
+Color Chooser dialogs, and custom dialog boxes, and <i>if there is sufficient</i>
+time to re-adapt all of the code.&nbsp; Otherwise, continuing to develop
+it as a Windows SDK program should be acceptable because it works as it
+is now.&nbsp;  It took a long  time, but I finally managed to convert it 
+to a .NET project; It runs out that the precompiled .lib files for opening 
+.png files had namespace conflicts with other libraries.&nbsp;  Visual Studio 6.0 
+merely gave a warning, but then allowed compilation to continue, but 
+Visual Studio .NET gave it an error and would not let it compile.&nbsp; 
+Since I never really use .png image files, I just removed them and was then 
+able to compile the project in Visual Studio .NET.
+
+
+
+<p>If this project is to be continued as a model maker, then adding features
+such as split polygon, delete edge, delete vertex, undo (possibly supported
+by a stack of model lists), and merge&nbsp; polygon should be considered.&nbsp;
+The largest difficulty with split polygon is that the program must use
+the mouse not only to select a specific edge, but an exact point on that
+edge.&nbsp; The OpenGL command UnProject may be useful for this.&nbsp;
+Also, the 3D rotate tool never worked quite right.&nbsp;&nbsp;
+Alternately, the core code of the <tt>CMesh</tt> object could be used for
+any kind of 3D application such as video games, or flight simulators.
+<br>&nbsp;
+</body>
+</html>

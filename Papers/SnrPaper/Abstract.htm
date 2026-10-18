@@ -1,0 +1,54 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="Author" content="William Charles Deich IV">
+   <meta name="GENERATOR" content="Mozilla/4.7 [en]C-CCK-MCD EBM-Compaq1  (WinNT; U) [Netscape]">
+   <meta name="Description" content="Computer Graphics, Model Maker, Polygon Mesh, Polygon Primitives, OBJ Format, Dialog Boxes, Screen 
+Manipulators, Transformations, Deformations">
+   <title>Abstract</title>
+</head>
+<body>
+
+<center><font face="Monotype Corsiva"><font size=+4>Abstract</font></font></center>
+
+<p>The motivation for this project was that many open source model maker
+programs are un-intuitive and not very user friendly; professional packages
+like Maya can be easier to use once someone learns how to use them, but
+they are so expensive as to be cost prohibitive for most users.&nbsp; Therefore,
+the problem to be solved in this project was to create a polygon model
+maker with the following features:&nbsp; primitive shapes, file IO, <nobr>material
+GUI</nobr>, screen manipulators, polygon deformation and polygon extrusion
+using open source and freely available software.&nbsp; All of these, except
+extrusion, were completed in time for this paper.
+<p>The solution was to combine previous projects this author worked on,
+tutorials from the internet, and a great deal of&nbsp; research.&nbsp;
+Windows SDK was chosen for this project because available cross platform
+environments did not provide adequate support for dialog boxes or drop
+down menus.&nbsp; OpenGL was the primary computer graphics library used
+in this project.&nbsp; A mesh object was created which uses OpenGL vertex
+arrays to store data, and linked lists of face objects, each of which contains
+indices for its own vertices in the vertex arrays.&nbsp; Shape generator
+functions were written to set a mesh object to one of seven primitive shapes:&nbsp;
+plane, circle, cube, pyramid, cone, cylinder or sphere.&nbsp; Windows Dialog
+Boxes were added so that the user could numerically enter the transforms
+(rotate, translate, scale) they wanted to perform the mesh models.&nbsp;
+File IO was implemented using the OBJ format so that this project could
+be compatible with other computer graphics packages.&nbsp; A screen button
+object was created in C++ so that the user could interact with the program
+by clicking on images inside the window.&nbsp; Due to the difficulty of
+getting a Windows Dialog Box to represent all of the properties of an OBJ
+material, an entire screen dialog was created in C++ to be displayed inside
+the window when wants to adjust the material colors or texture image.&nbsp;
+Finally screen manipulator objects were added which allowed the user to
+use the mouse to modify entire objects, or just certain faces, edges or
+vertices (that is deform part of the object).&nbsp; The results of this
+project were measured in two sets of user tests, conducted from June 17<sup><font size=-1>th</font></sup>,
+to 20<sup><font size=-1>th</font></sup> and&nbsp; July 18<sup><font size=-1>th</font></sup>
+to 19<sup><font size=-1>th</font></sup>.&nbsp; All of the test users liked
+the program, and made various suggestions for improvements.
+<p>Keywords:&nbsp;&nbsp; Computer Graphics, Model Maker, Polygon Mesh,
+Polygon Primitives, OBJ Format, Dialog Boxes, Screen Manipulators, Transformations,
+Deformations.
+</body>
+</html>

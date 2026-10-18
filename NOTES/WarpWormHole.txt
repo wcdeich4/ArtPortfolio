@@ -1,0 +1,7 @@
+The problem w/ my idea of a "inch worm warp drive" is that 
+your ship will still travel in 4D space, even if you 
+warp the universe so that a location a few thousand killometers 
+is "close to you relative to hyperspace."
+
+You'd need some way to build a bridge across the "rift" 
+-- like a worm hole.  (or hyperdrive)

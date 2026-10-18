@@ -1,0 +1,306 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="Author" content="William Charles Deich IV">
+   <meta name="GENERATOR" content="Mozilla/4.7 [en]C-CCK-MCD EBM-Compaq1  (Win95; U) [Netscape]">
+   <title>3 Dimentional Perspective Transforms</title>
+</head>
+<body>
+<b><font color="#FF0000"><font size=+2>This
+is a small paper I wrote on my own to present my findings on 3D perspective
+graphing.</font></font></b>
+<p><b><font size=+1>Now personally I searched all over the web and quite
+a few library books looking for 3D perspective transform equations from
+an arbitary perspective, <blink>while pulling my hair</blink><i> out</i>
+because I knew that what I wanted could be written on a 6'X4' index card
+but I couldn't find it all in one place anywhere.&nbsp; So for all of you
+who are looking for the conclusion up front, here it is:</font></b>
+<center><img SRC="PIC3D/BIGPIC.gif" height=500 width=700></center>
+
+<hr WIDTH="100%">
+<br><font color="#009900"><font size=+1>Notes on Compatability:</font></font>
+<p><font color="#FF4000">Most of the books I've looked at use 'left-sided'
+vector multiplication where multiply a matrix by a row vector on the left
+side.&nbsp; Some of the papers and books also used a "left handed" coordinate
+system where X is considered posative on the left side of the Y axis.</font>
+<p><font color="#FF4000">Since it is more in line with what you will see
+in a standard Calculus, Physics or introductory Linear Algebra book I will
+work with 'right sided' multiplication where you multiply a matrix by a
+column vector on the right side, and I will use a "right hand coordinate
+system" like all of my physics books demand where X is posative on the
+right side of the Y axis and <nobr><b>x</b> cross <b>y</b> = +<b>z</b>.</nobr></font>
+<p><font color="#FF4000">Also whereas some books place the observer in
+the "simple perspective" equations on the negative Z-axis, I place the
+observer on the posative Z-axis.&nbsp; I think observing from the -Z-axis
+may go more easily with a "left-handed" coordinate system.</font>
+<p><font color="#3333FF">To convert between 'left-sided' and 'right-sided'
+multiplication just take the <b>transpose</b> of the matrix.</font>
+<p><font color="#FF4000">Also, I'm using the standard "math book definitions"
+of&nbsp;<img SRC="PIC3D/Theata.gif" ALT="Theata" height=11 width=8> and&nbsp;<img SRC="PIC3D/Phi.gif" ALT="Phi" height=11 width=11>
+where&nbsp;<img SRC="PIC3D/Theata.gif" ALT="Theata" height=11 width=8>
+is the angle in the X-Y plane starting from the posative X-axis giong "counter
+clockwise" toward the Y-axis, and&nbsp;<img SRC="PIC3D/Phi.gif" ALT="Phi" height=11 width=11>
+is the angle with the posative Z-axis&nbsp; giong "downward" toward the
+X-Yplane.&nbsp; Sorrry physics buddies, but those definitions always made
+more sense to me.</font>
+<br>
+<hr WIDTH="100%">
+<br><font color="#FF0000"><font size=+3>Concept 1:&nbsp; Perspective</font></font>
+<br><img SRC="PIC3D/SIMTRI.gif" height=246 width=306>
+<br>Now suppose that you're some distance (d) up on the Z axis looking
+down.&nbsp; How would things look to you at least compared to the X-Y plane????&nbsp;
+Well let's say there's some point (p) off to one side of you.&nbsp; The
+point p has the coordinates (X,0,Z).&nbsp; But following "line of sight"
+it would appear to be somewhat farther out on the negative X-axis than
+it really is.&nbsp; In the picture it will appear to be at the point p*
+which has the corrdinates (Xs,0,0).&nbsp; But how do we make an exact calculation
+of this?
+<p>Well, the easiest way may be to use simular triangles.&nbsp; The triangle&nbsp;
+from p* up to d on the Z-axis down to the origin (O) shares the top angle
+( "<img SRC="PIC3D/Alpha.gif" height=7 width=11>" in the picture) with
+the smalle triangle from p up to d and then back down to z.&nbsp; There
+are also both right triangles, and since the 3 angles of a triangle must
+always add up 180 (at least in flat space) the third angle must be equal
+also.&nbsp; Therefore &lt;p*dO is simular to &lt;pdz.&nbsp; Therefore their
+sides must be proportional.&nbsp; We can form a proportion between any
+2 like sides of the the triangles.&nbsp; The length of the bottom of the
+larger triangle is Xs while the length of the bottom of the smaller triangle
+is just x.&nbsp; The "height" of the bigger triangle is "d" (the distance
+to the eye of the observer) while the "height" of the smaller triangle
+is d - z.
+<p>Therefore Xs / d&nbsp; =&nbsp; x/(d-z)&nbsp;&nbsp; OR&nbsp; Xs = xd/(d
+- z).
+<p>By a simular argument Ys = yd/(d - z).
+<p>Xs and Yx are the 'perspective' coordinates in the planes that you might
+want to use to graph your image on a flat 2D Screen.
+<p><b>(Mortenson, page 512, 513).</b>
+<br>&nbsp;
+<p>These equations can also be derived using planes and vector algebra.&nbsp;
+See Dr. Shoaff's page at:
+<br><a href="http://www.cs.fit.edu/~wds/classes/graphics/VTOP/vtop/">http://www.cs.fit.edu/~wds/classes/graphics/VTOP/vtop/</a>
+<br>&nbsp;
+<br>&nbsp;
+<p>THERE'S STILL ONE PROBLEM:&nbsp; Most of the time the observer will
+NOT be climbing up somewhere up on the +Z-axis, but will be at some ARBITARY
+point.&nbsp; So what do you do?
+<br>
+<hr WIDTH="100%">
+<br><font color="#FF0000"><font size=+3>Concept 2:&nbsp; Rotation</font></font>
+<p>Now if you've taken Calculus 2, you've probably banged your head with
+"rotating" or "unrotating" conic sections.
+<p>You may remember equations like:
+<p><img SRC="PIC3D/Calc2Rot.gif" height=30 width=153>
+<p><b><u><font color="#3333FF">Side Note 1</font></u></b>
+<br><font color="#3333FF"><b>(</b><u>Notice</u> that the equations are
+solved for X &amp; Y in terms of X' &amp; Y'.&nbsp; The reason for this
+is that X'-Y' is kind of the "rest frame" of the conic section in which
+it is not at any angle at all, and we want to find out what X &amp; Y in
+the 'real world' will come out to when the points are all rotated by&nbsp;<img SRC="PIC3D/Theata.gif" height=11 width=8>.&nbsp;
+Also it makes it easy to substute into a large conic of the form</font>
+<p><font color="#000000">A*X^2 + B*X*Y + C*Y^2 + D*X + E*Y + F = 0</font>
+<p><font color="#3333FF">and grind it out to find</font>
+<p><font color="#000000">A*X<b>'</b>^2 + C*Y<b>'</b>^2 + D*X<b>'</b> +
+E*Y<b>'</b> + F = 0</font>
+<p><font color="#3333FF"><u>Incidently</u> my equations up at the top of
+the page are solved for X' Y' Z', but in a way it's kind of the same idea
+since I'm "moving the points to the observer's 'rest frame' where you're
+looking down from the +Z-axis.&nbsp; But we'll get to this soon enuogh.<b>)</b></font>
+<br>&nbsp;
+<br>&nbsp;
+<p>Now in Linear Algebra we might write this as:
+<br><img SRC="PIC3D/LAlgXY.gif" height=72 width=208>&nbsp; <b>(Leon page
+207)</b>
+<br>&nbsp;
+<p><b><u><font color="#FF6600">Side Note 2</font></u></b>
+<br><font color="#FF6600">It turns out that these are the equations for
+rotating any point between any 2 axies.&nbsp; A good explination of why
+this is true can be found in <b><u>Classical Dynamics of particles and
+systems</u></b> by Marion and Thorton on <b>pages 3-9</b>.&nbsp; It even
+has a general way of working out the elements of the matricies.&nbsp; If
+you consider X Y Z to be X1 X2 X3 and X<b>i</b> to be a generic variable
+where i=1,2,3, then</font>
+<p><font color="#FF6600">Xi<b>'</b> =&nbsp;<img SRC="PIC3D/Sigma.gif" ALT="Sigma" height=11 width=11><img SRC="PIC3D/Lambda.gif" ALT="Lambda" height=11 width=8>ij*Xj</font>
+<p><font color="#FF6600">Where&nbsp;<img SRC="PIC3D/Lambda.gif" height=11 width=8>ij
+is the element in the <b>i</b>th row and <b>j</b>th column of the transformation
+matirx.</font>
+<p><img SRC="PIC3D/Lambda.gif" ALT="Lambda" height=11 width=8><font color="#FF6600">ij=cos(X<b>'</b>i&lt;Xj)&nbsp;
+-- the cosine of the angle between X<b>'</b>i and Xj</font>
+<p><font color="#FF6600"><b><blink>However</blink></b>, please take special
+note that the equation is solved for Xi<b>'</b>, not Xi.&nbsp; IF you want
+to solve for Xi you must take the transpose of the matrix, <b>or</b> change
+your formula to&nbsp;<img SRC="PIC3D/Lambda.gif" ALT="Lambda" height=11 width=8>ij=cos(Xi&lt;X<b>'</b>j)
+-- notice that the <b>'</b> is put with the second generic variable axis.</font>
+<p><font color="#FF6600">If you don't understand this don't worry.&nbsp;
+The orange and </font><font color="#3333FF">blue</font><font color="#FF6600">
+sections are just little asides I decided to throw in.</font>
+<br>&nbsp;
+<p>Now it kind of makes sense that these equations should&nbsp; have general
+validity even without looking up all of the complicated explinations in
+a Classical mechanics book.&nbsp; After all "X" and "Y" are&nbsp; just
+names we use to keep track of certain variables.&nbsp; We could have just
+as well called them "T" and "J" or "Q" and "R" or "Y" and "Z."
+<p>So then if the general matrix for rotating points&nbsp;<img SRC="PIC3D/Theata.gif" ALT="Theata" height=11 width=8>
+degrees from the posative X-Axis toward the posative Y-Axis is:
+<br><img SRC="PIC3D/XYMAT.gif" height=67 width=125>
+<p>Then the general matrix for rotating a point&nbsp;<img SRC="PIC3D/Gamma.gif" ALT="Gamma" height=10 width=8>
+degrees from the posative Y-Axis toward the posative Z-Axis is:
+<br><img SRC="PIC3D/YZMAT.gif" height=67 width=124>
+<p>And the general matrix for rotating a point&nbsp;<img SRC="PIC3D/Beta.gif" ALT="Beta" height=14 width=10>
+degrees from the posative X-Axis toward the posative Z-Axis is:
+<br><img SRC="PIC3D/XZMAT.gif" height=67 width=129><sup>***</sup>
+<br>&nbsp;
+<p>***However you will often see the X-Z matix written differently.&nbsp;
+If you measure then angle from the Z-axis instead of the X-axis, then&nbsp;<img SRC="PIC3D/Phi.gif" ALT="Phi" height=11 width=11>
+=&nbsp;<img SRC="PIC3D/Pi.gif" ALT="PI" height=7 width=8>/2 -&nbsp;<img SRC="PIC3D/Beta.gif" ALT="Beta" height=14 width=10>
+as in the picture at the top of the paper, and all of the sines and cosines
+will be swapped.&nbsp; Also you want to move the point "clockwise" toward
+the <b>posative</b> X-axis instead of "counter-clockwise" then you replace&nbsp;<img SRC="PIC3D/Beta.gif" ALT="Beta" height=14 width=10>
+with -<img SRC="PIC3D/Beta.gif" ALT="Beta" height=14 width=10> which means
+the "+/- signs" in front of the "sines" will change but&nbsp; the "+/-
+signs" in front of the "cosines" will not.
+<br><b>(Mortenson page 350).</b>
+<br>
+<hr WIDTH="100%">
+<br><font color="#FF0000"><font size=+3>Concept 3:&nbsp; Finding the Right
+Rotation</font></font>
+<p>Basically What you need to do is to rotate things such that the coordinates
+of the observer [(XE,YE,ZE) for "eye" of the observer] are on the posative
+Z axis looking down.
+<p>To do this we will rotate the X &amp; Y coordinates of all the points
+being observed to the negative Y axis.&nbsp; If&nbsp;<img SRC="PIC3D/Theata.gif" ALT="Theata" height=11 width=8>
+is the angle in the X-Y plane with the posative X-axis, then&nbsp;<img SRC="PIC3D/Pi.gif" ALT="PI" height=7 width=8>/2
+-&nbsp;<img SRC="PIC3D/Theata.gif" ALT="Theata" height=11 width=8> must
+be the angle the rest of the way to the Y-axis.&nbsp; From there you have
+another&nbsp;<img SRC="PIC3D/Pi.gif" ALT="PI" height=7 width=8> or 180
+degrees to go around to the negativeY-axis.&nbsp;<img SRC="PIC3D/Pi.gif" ALT="PI" height=7 width=8>/2
+-&nbsp;<img SRC="PIC3D/Theata.gif" ALT="Theata" height=11 width=8> +&nbsp;<img SRC="PIC3D/Pi.gif" ALT="PI" height=7 width=8>
+is&nbsp; 3<img SRC="PIC3D/Pi.gif" ALT="PI" height=7 width=8>/2 -&nbsp;<img SRC="PIC3D/Theata.gif" ALT="Theata" height=11 width=8>
+so the rotation matrix is:
+<br><img SRC="PIC3D/XYTONEGY.gif" height=67 width=137>
+<p>Then we need to rotate all three X Y Z&nbsp; coordinate up to the posative
+Z axis.&nbsp; If we think of the observer as being at the end of R3 which
+makes an angle of&nbsp;<img SRC="PIC3D/Phi.gif" ALT="Phi" height=11 width=11>
+with the posative Z axis, then we rotate by -<img SRC="PIC3D/Phi.gif" ALT="Phi" height=11 width=11>.&nbsp;
+Again, it's -<img SRC="PIC3D/Phi.gif" ALT="Phi" height=11 width=11> because
+we're rotating clockwise instead of the "standard" counterclockwise.
+<br><img SRC="PIC3D/NYTOPOSZ.gif" height=67 width=131>
+<p>Which gives us the equation:
+<br><img SRC="PIC3D/MatrixEq.gif" height=68 width=362>
+<br>OR
+<br><img SRC="PIC3D/MATEQ2.gif" height=70 width=328>
+<p>If you convert this to X Y Z coordinates with R2 &amp; R3 you get:
+<br><img SRC="PIC3D/MATXYZEQ.gif" height=116 width=304>
+<p><img SRC="PIC3D/XYZ.gif" height=168 width=412>
+<br>
+<hr WIDTH="100%">
+<br><font color="#FF0000"><font size=+3>Concept 4: Physical Interpetation</font></font>
+<p>There are a few things we need to understand and look out for.
+<p>(1)&nbsp; One of my early misconceptions was that once I figured out
+what angles to rotate by, I then had to take the opposites of them before
+I plugged them into the general matricies.&nbsp; I got this idea from thinking
+about when you walk around a car or any physical object, it appears to
+move in&nbsp; the opposite direction of what you're moving in.&nbsp; <b>HOWEVER
+REMEMBER IT'S COORDINATE SYSTEM WE'RE MOVING HERE, SO ACTUALLY THE SITUATION
+IS ACTUALLY JUST LIKE SITTING ON A SEA-SAW AND ROCKING UP AND DOWN - IF
+YOU ONLY LOOK AT THE PERSON ON THE OTHER SIDE [AND YOUR INNER EARS AREN'T
+WORKING] THEN YOU DON'T NOTICE ANYTHING MOVING].</b>
+<p>(2) One of&nbsp; my other misconceptions was that after I had to multiply
+by a 3rd matix un-doing what the first matrix did with&nbsp;<img SRC="PIC3D/Theata.gif" ALT="Theata" height=11 width=8>.
+
+<b>But actually since everything is being graphed from the observer's
+view point</b>, we actually want to leave it the way it is so that "vertical"
+points will graph up and down the Y axis properly.
+<p>(3)&nbsp; Why rotate to the Negative Y-Axis???&nbsp; Well, the one basic
+assumption of these equations is that in the end the points are going to
+be graphed on a screen with X &amp; Y axies.&nbsp; It also assumes that
+the X axis will be <b>posative</b> to the <b>right</b> side of the screen,
+and that the Y axis will be <b>posative</b> to the <b>top</b> of the screen.&nbsp;
+To make this work, you need to rotate to the negative Y-axis and then up
+to the posative Z-axis ........... unless of course you plan to turn your
+calculator or computer screen upside down or stand on your head :o)
+<p>(4)&nbsp; Projectoins <b>don't </b>move points that are already inside
+the 'projection plane.'
+<br><img SRC="PIC3D/XPERSPCT.gif" height=36 width=89>
+<p><img SRC="PIC3D/YPERSPCT.gif" height=34 width=82>
+<p>These equations actually describe a projection that "maps" points in
+3D space down to the 2D X-Y plane.&nbsp; Points with Z<b>'</b>=0 will not
+be moved.&nbsp; (The Z<b>'</b> is important because it's the Z after the
+rotations were made.)
+<p><b>Therefore the equations assume that objects in the "view plane" are
+already at the perfect size for the observer's eye</b>.
+<br>
+<hr WIDTH="100%">
+<br><font color="#FF0000"><font size=+3>Concept 5:&nbsp; Homogenous matrices</font></font>
+<p>Now the whole idea of this is to go from&nbsp; 3D coordinate (X,Y,Z)
+down to 2D coordinates (X,Y), yet <b>believe it or not</b>, there is actually
+a reason to go up to 4Dimentional matricies.&nbsp; This is because if you
+multiply a 4X4 matirx by a 4X1 vector:
+<br><img SRC="PIC3D/TransXYZ.gif" height=92 width=137>
+<br>&nbsp;
+<p>Then TX will be added to X, TY will be added to Y and TZ will be added
+to Z.&nbsp; This way you can "translate" or move around your points while
+doing your matrix multplication.&nbsp; <b>And</b> it turns out that this
+is <b>faster</b> than adding vectors to the points first and then rotating
+them by the matrix on the TI-85 and TI-86 calculators.
+<p>You can also "stretch" or "scale" you points by placing scale factors
+along the diagonal instead of 1's:
+<br><img SRC="PIC3D/ScaleXYZ.gif" height=92 width=160>
+<br>This can be useful if you want to manipulate a set of points when you're
+graphing it -- say to turn a sphere into an ellipsoid.
+<br><b>(Mortenson page 367,368).</b>
+<p>These can by conbined with the matrix transformatoins above as:
+<br><img SRC="PIC3D/Mat4DEq.gif" height=96 width=640>
+<br>Notice that the "stretch" is done before the translation.&nbsp; This
+is important because if you do it the other way you're actually moving
+the center of the object by (TX*SX, TY*SY, TZ*SZ).
+<p>If you expand this out you get:
+<br><img SRC="PIC3D/Mat4DEXP.gif" height=94 width=667>
+<p>
+<hr WIDTH="100%">
+<br>Update May 6, 2003.
+<p>As you can find in any good calclulus book (E.g. Larson et al p752-3),
+the symetric equations for a line in 3-space are:
+<p><img SRC="PIC3D/SYMEQ.gif" height=29 width=153>
+<p>Using&nbsp; the point to be projected (Xo,Yo,Zo) as point 1, and the
+eye point (XE,YE,ZE) as point 2, and applying some fairly 'simple' vector
+algebra, it's not too hard to find a 3D line between the two points.&nbsp;
+To project the point (Xo,Yo,Zo) to the <nobr>X-Y plane,</nobr> you 'just'
+plug in zero for Z, and solve for X &amp; Y to get:
+<p><img SRC="PIC3D/XSYM.gif" height=29 width=141>
+<p><img SRC="PIC3D/YSYM.gif" height=28 width=138>
+<p>I don't know why I didn't see this sooner!!!&nbsp; This&nbsp; means
+that you should be able to project points from<b> <i>ANY</i> perspective
+without</b> using <b>any</b> matrix <b>rotations</b> at all!!!&nbsp; However,
+you may still want to do matrix multiplication to stretch &amp; move the
+'basic object'.&nbsp;&nbsp; You may then want to multiply by some general
+X-Y &amp; Y-Z matricies to rotate the 'basic object' before you "take it's
+photograph."
+<p>This having been said, I think the method above of rotating all the
+points so that the observer is looking down the +Z axis will run FASTER
+on a computer [as long as you're planing to use matrix manipulations at
+all] since you only have to create the total matrix ONCE, before the loop,
+and this new method requires 2 extra multiplications, and 2 extra subtractions
+in the middle of all the loops.
+<br>
+<hr WIDTH="100%">
+<center>
+<p><font color="#FF0000"><font size=+3>Biblography</font></font></center>
+
+<p><font color="#000000"><a href="http://www.cs.fit.edu/~wds/classes/graphics/Lectures/lectures/">http://www.cs.fit.edu/~wds/classes/graphics/Lectures/lectures/</a></font>
+<br><font color="#000000">&nbsp;&nbsp;&nbsp; <a href="http://www.cs.fit.edu/~wds/classes/graphics/VTOP/vtop/">http://www.cs.fit.edu/~wds/classes/graphics/VTOP/vtop/</a></font>
+<p><font color="#000000">Larson, Roland E., Robert P. Hostetler and Bruce
+H. Edwards. <b><u>Calculus: with Analytic Geometry</u></b>.</font>
+<br><font color="#000000">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 5th
+ed.&nbsp; Lexington:&nbsp; D.C. Heath and Company, 1994.</font>
+<p><font color="#000000">Leon, Steven J. <b><u>Linear Algebra: with Applications</u></b>.
+6th ed. Upper Saddle River, NJ: Prentice Hall, Inc. 2002.</font>
+<p><font color="#000000">Marion, Jerry B, and Stephen T. Thornton. 
+<b><u>Classical
+Dynamica of Particles and Systems</u></b>.&nbsp; 4th ed.</font>
+<br><font color="#000000">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; New
+York:&nbsp; Harcourt Brace &amp; Co.,&nbsp; 1995.</font>
+<p><font color="#000000">Mortenson, Michael E.&nbsp; <b><u>Geometric Modeling</u></b>.&nbsp;
+New York:&nbsp; John Wiley &amp; Sons,&nbsp; 1985.</font>
+</body>
+</html>

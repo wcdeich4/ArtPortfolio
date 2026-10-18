@@ -1,0 +1,12 @@
+Version 0 - the html script version I made for my webpage.
+
+Version 1 - multinarrator novel  (3-4 narrators per chapter & too much "telling instead of showing")
+          ---- almost exactly same as html version w/ some expansion
+
+Version 2 - never completed
+
+Version 3 - Omnicient narrator version ("3rd person intiutive")
+          ---- changes:  Joseph is the son of an athiest professor instead of a preacher
+                         Joseph was an athiest until he was in a coma for 3 days after a shuttle crash on the Moon.
+
+Version 4 - 1 narrator per chapter
